@@ -1,0 +1,7233 @@
+@import url("https://fonts.googleapis.com/css2?family=Aldrich&family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  color-scheme: dark;
+  font-family: "Inter", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #f4f6fb;
+  background:
+    radial-gradient(circle at top right, rgba(122, 196, 255, 0.18), transparent 30%),
+    radial-gradient(circle at top left, rgba(255, 202, 84, 0.14), transparent 30%),
+    linear-gradient(180deg, #08101f 0%, #0d1528 45%, #050913 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --panel: rgba(8, 17, 34, 0.74);
+  --panel-strong: rgba(11, 22, 44, 0.92);
+  --line: rgba(157, 190, 255, 0.18);
+  --line-strong: rgba(157, 190, 255, 0.28);
+  --primary: #8dc63f;
+  --primary-strong: #d8ff72;
+  --secondary: #ffca54;
+  --text-dim: #aab6d5;
+  --danger: #ff7f7f;
+  --hp: linear-gradient(90deg, #83d77f 0%, #d4f07a 100%);
+  --shadow: 0 26px 70px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  width: min(1380px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.app-shell--immersive {
+  width: min(100%, 620px);
+  height: 100dvh;
+  min-height: 100dvh;
+  padding: 0;
+  display: block;
+}
+
+.game-screen {
+  position: relative;
+  min-height: 100dvh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+  border-inline: 1px solid rgba(157, 190, 255, 0.14);
+  background:
+    radial-gradient(circle at 20% 10%, rgba(216, 255, 114, 0.12), transparent 26%),
+    linear-gradient(180deg, #081326 0%, #07101e 46%, #040812 100%);
+}
+
+.game-screen__hud {
+  position: relative;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: max(0.8rem, env(safe-area-inset-top)) 0.85rem 0.7rem;
+  border-bottom: 1px solid rgba(157, 190, 255, 0.14);
+  background: rgba(5, 11, 24, 0.76);
+  backdrop-filter: blur(18px);
+}
+
+.game-screen__hud strong {
+  display: block;
+  overflow: hidden;
+  font-family: "Aldrich", sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.game-screen__partner {
+  min-width: 132px;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  border: 1px solid rgba(157, 190, 255, 0.16);
+  border-radius: 999px;
+  padding: 0.28rem 0.55rem 0.28rem 0.35rem;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.game-screen__partner img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.game-screen__partner span {
+  display: block;
+  color: var(--text-dim);
+  font-size: 0.72rem;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.game-screen__reset {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 0.5rem 0.65rem;
+  background: rgba(255, 255, 255, 0.05);
+  color: #f4f6fb;
+  font-weight: 700;
+}
+
+.game-screen__team-button {
+  border: 1px solid rgba(216, 255, 114, 0.28);
+  border-radius: 999px;
+  padding: 0.5rem 0.72rem;
+  background: rgba(216, 255, 114, 0.12);
+  color: #f7ffd8;
+  font-weight: 800;
+}
+
+.game-care-panel {
+  position: absolute;
+  left: 0.8rem;
+  right: 5.9rem;
+  bottom: calc(0.72rem + env(safe-area-inset-bottom));
+  z-index: 26;
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.5rem;
+  border: 1px solid rgba(157, 190, 255, 0.14);
+  border-radius: 20px;
+  background: rgba(5, 11, 24, 0.56);
+  backdrop-filter: blur(18px);
+}
+
+.game-care-panel > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.game-care-panel span,
+.game-care-panel button {
+  border-radius: 999px;
+  font-size: 0.68rem;
+}
+
+.game-care-panel span {
+  padding: 0.22rem 0.46rem;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-dim);
+}
+
+.game-care-panel button {
+  border: 1px solid var(--line);
+  padding: 0.42rem 0.56rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4f6fb;
+  font-weight: 800;
+}
+
+.game-care-panel button:first-child {
+  background: var(--primary);
+  color: #07101e;
+}
+
+.game-screen--encounter .game-care-panel {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.team-tray {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  align-items: end;
+  background: linear-gradient(180deg, rgba(2, 5, 12, 0.14), rgba(2, 5, 12, 0.72));
+}
+
+.team-tray__panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.85rem;
+  min-height: 0;
+  max-height: min(68dvh, 520px);
+  padding: 1rem 0.9rem calc(1rem + env(safe-area-inset-bottom));
+  border-radius: 26px 26px 0 0;
+  border: 1px solid rgba(157, 190, 255, 0.18);
+  background: rgba(6, 13, 28, 0.92);
+  box-shadow: 0 -20px 70px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(22px);
+}
+
+.team-tray__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+
+.team-tray__header h2 {
+  margin: 0;
+  font-family: "Aldrich", sans-serif;
+}
+
+.team-tray__header button {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.5rem 0.72rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4f6fb;
+  font-weight: 800;
+}
+
+.team-tray__list {
+  display: grid;
+  align-content: start;
+  gap: 0.55rem;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 0.25rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.team-tray__pokemon {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  gap: 0.7rem;
+  align-items: center;
+  border: 1px solid rgba(157, 190, 255, 0.16);
+  border-radius: 18px;
+  padding: 0.55rem 0.65rem;
+  background: rgba(255, 255, 255, 0.045);
+  color: #f4f6fb;
+  text-align: left;
+}
+
+.team-tray__pokemon--active {
+  border-color: rgba(216, 255, 114, 0.42);
+  background: rgba(216, 255, 114, 0.12);
+}
+
+.team-tray__pokemon--disabled {
+  opacity: 0.48;
+}
+
+.team-tray__pokemon img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.team-tray__pokemon strong,
+.team-tray__pokemon span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.team-tray__pokemon span,
+.team-tray__pokemon small {
+  color: var(--text-dim);
+  font-size: 0.76rem;
+}
+
+.team-tray__pokemon small {
+  border: 1px solid rgba(216, 255, 114, 0.28);
+  border-radius: 999px;
+  padding: 0.22rem 0.46rem;
+  color: #e8ffac;
+}
+
+.game-battle {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.game-battle__topbar {
+  position: relative;
+  z-index: 12;
+  display: flex;
+  justify-content: center;
+  padding: 0.55rem 0.75rem 0;
+}
+
+.hero-panel,
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.hero-panel {
+  padding: 1.5rem;
+  display: grid;
+  gap: 1.2rem;
+}
+
+.hero-panel__copy h1,
+.panel-header h2,
+.panel-header h3,
+.starter-card h3,
+.pokemon-card h3 {
+  margin: 0;
+  font-family: "Aldrich", sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.hero-panel__copy p {
+  margin: 0.5rem 0 0;
+  color: var(--text-dim);
+  max-width: 66ch;
+}
+
+.hero-panel__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.meta-chip,
+.move-pill,
+.type-pill,
+.level-badge {
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+
+.meta-chip {
+  padding: 0.45rem 0.85rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-dim);
+}
+
+.hero-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: end;
+  justify-content: space-between;
+}
+
+.field {
+  display: grid;
+  gap: 0.5rem;
+  width: min(320px, 100%);
+}
+
+.field input {
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  padding: 0.95rem 1rem;
+  outline: none;
+}
+
+.field input:focus {
+  border-color: rgba(216, 255, 114, 0.55);
+  box-shadow: 0 0 0 4px rgba(216, 255, 114, 0.08);
+}
+
+.section-label {
+  margin: 0;
+  color: var(--primary-strong);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.message-banner {
+  border-radius: 18px;
+  padding: 0.9rem 1rem;
+  border: 1px solid transparent;
+}
+
+.message-banner--error {
+  background: rgba(255, 127, 127, 0.08);
+  border-color: rgba(255, 127, 127, 0.24);
+  color: #ffd0d0;
+}
+
+.overworld-panel {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  min-height: 0;
+  padding: 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background:
+    linear-gradient(180deg, rgba(11, 22, 44, 0.86), rgba(6, 13, 28, 0.92)),
+    var(--panel);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.game-screen .overworld-panel {
+  height: 100%;
+  min-height: 0;
+  grid-template-rows: auto minmax(0, 1fr);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.game-screen .overworld-panel__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.35rem 0.75rem;
+  align-items: center;
+}
+
+.game-screen .overworld-panel__header p {
+  grid-column: 1 / -1;
+  max-width: none;
+  text-align: left;
+  font-size: 0.86rem;
+}
+
+.overworld-panel__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: end;
+}
+
+.overworld-panel__header h2 {
+  margin: 0;
+  font-family: "Aldrich", sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.overworld-panel__header p {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--text-dim);
+  text-align: right;
+}
+
+.overworld-panel__progress {
+  align-self: center;
+  flex: 0 0 auto;
+  border: 1px solid rgba(216, 255, 114, 0.26);
+  border-radius: 999px;
+  padding: 0.42rem 0.72rem;
+  background: rgba(216, 255, 114, 0.08);
+  color: #e8ffac;
+  font-family: "Aldrich", sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.overworld-map {
+  position: relative;
+  min-height: 420px;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid rgba(157, 190, 255, 0.18);
+  background:
+    radial-gradient(circle at 82% 12%, rgba(255, 231, 158, 0.16), transparent 14%),
+    linear-gradient(180deg, rgba(39, 68, 117, 0.92) 0%, rgba(24, 68, 76, 0.96) 45%, rgba(28, 74, 57, 0.96) 100%);
+  isolation: isolate;
+}
+
+.overworld-map::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 55%, transparent 0 35%, rgba(2, 5, 12, 0.18) 52%, rgba(2, 5, 12, 0.7) 100%);
+  mix-blend-mode: multiply;
+}
+
+.game-screen .overworld-map {
+  min-height: 0;
+  height: 100%;
+  border-radius: 28px;
+}
+
+.game-screen .overworld-controls {
+  display: grid;
+  position: absolute;
+  right: 0.75rem;
+  bottom: calc(0.78rem + env(safe-area-inset-bottom));
+  z-index: 28;
+}
+
+.overworld-world {
+  position: absolute;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 42px;
+  transition:
+    left 0.18s ease,
+    top 0.18s ease;
+}
+
+.overworld-world::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  image-rendering: auto;
+}
+
+.overworld-world::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.08), transparent 12%),
+    radial-gradient(circle at 74% 72%, rgba(0, 0, 0, 0.18), transparent 18%),
+    linear-gradient(115deg, rgba(255, 255, 255, 0.08), transparent 42%, rgba(0, 0, 0, 0.12));
+  mix-blend-mode: soft-light;
+  opacity: 0.36;
+}
+
+.overworld-panel--lunar .overworld-world::before {
+  background-image:
+    url("/assets/world/painted/lunar-path-map.png"),
+    url("/assets/world/backgrounds/lunar-path.svg");
+}
+
+.overworld-panel--grove .overworld-world::before {
+  background-image:
+    url("/assets/world/painted/grove-base-map.png"),
+    url("/assets/world/painted/grove-map.png"),
+    url("/assets/world/backgrounds/grove.svg");
+}
+
+.overworld-panel--shore .overworld-world::before {
+  background-image:
+    url("/assets/world/painted/shore-map.png"),
+    url("/assets/world/backgrounds/shore.svg");
+}
+
+.overworld-panel--glacier .overworld-world::before {
+  background-image:
+    url("/assets/world/painted/glacier-map.png"),
+    url("/assets/world/backgrounds/glacier.svg");
+}
+
+.overworld-panel--islands .overworld-world::before {
+  background-image:
+    url("/assets/world/painted/islands-map.png"),
+    url("/assets/world/backgrounds/islands.svg");
+}
+
+.overworld-panel--grove .overworld-map {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(212, 255, 178, 0.18), transparent 17%),
+    radial-gradient(circle at 76% 16%, rgba(255, 236, 168, 0.12), transparent 13%),
+    linear-gradient(180deg, rgba(27, 82, 58, 0.94) 0%, rgba(21, 96, 69, 0.96) 48%, rgba(22, 72, 47, 0.98) 100%);
+}
+
+.overworld-panel--shore .overworld-map {
+  background:
+    radial-gradient(circle at 78% 18%, rgba(210, 248, 255, 0.2), transparent 15%),
+    linear-gradient(180deg, rgba(34, 74, 122, 0.94) 0%, rgba(36, 109, 136, 0.96) 44%, rgba(23, 86, 102, 0.98) 100%);
+}
+
+.overworld-panel--glacier .overworld-map {
+  background:
+    radial-gradient(circle at 24% 14%, rgba(255, 255, 255, 0.34), transparent 15%),
+    radial-gradient(circle at 78% 24%, rgba(156, 229, 255, 0.28), transparent 18%),
+    linear-gradient(180deg, rgba(83, 137, 184, 0.96) 0%, rgba(147, 210, 221, 0.98) 48%, rgba(198, 232, 230, 0.98) 100%);
+}
+
+.overworld-panel--islands .overworld-map {
+  background:
+    radial-gradient(circle at 72% 14%, rgba(255, 238, 168, 0.26), transparent 15%),
+    linear-gradient(180deg, rgba(29, 92, 145, 0.95) 0%, rgba(38, 139, 176, 0.98) 48%, rgba(20, 91, 124, 0.98) 100%);
+}
+
+.overworld-map__skyline {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.8) 0 1px, transparent 2px),
+    radial-gradient(circle at 44% 12%, rgba(255, 255, 255, 0.6) 0 1px, transparent 2px),
+    radial-gradient(circle at 72% 20%, rgba(255, 255, 255, 0.7) 0 1px, transparent 2px),
+    linear-gradient(180deg, transparent 0 40%, rgba(0, 0, 0, 0.16) 40% 100%);
+  opacity: 0.74;
+  z-index: 0;
+}
+
+.overworld-map__path {
+  position: absolute;
+  z-index: 1;
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, rgba(210, 178, 116, 0), rgba(210, 178, 116, 0.36), rgba(210, 178, 116, 0));
+  filter: blur(0.2px);
+  opacity: 0.2;
+}
+
+.overworld-map__path--main {
+  left: -8%;
+  right: -8%;
+  bottom: 16%;
+  height: 86px;
+  transform: rotate(-7deg);
+}
+
+.overworld-map__path--branch {
+  left: 26%;
+  top: 20%;
+  width: 24%;
+  height: 250px;
+  transform: rotate(22deg);
+}
+
+.overworld-map__lake {
+  position: absolute;
+  z-index: 1;
+  right: 8%;
+  top: 28%;
+  width: 23%;
+  height: 28%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 40% 34%, rgba(212, 252, 255, 0.28), transparent 24%),
+    linear-gradient(135deg, rgba(84, 186, 215, 0.54), rgba(42, 105, 133, 0.72));
+  box-shadow: inset 0 0 36px rgba(185, 249, 255, 0.18);
+  opacity: 0.22;
+}
+
+.overworld-map__ruin,
+.overworld-map__grass,
+.overworld-map__forest,
+.overworld-map__bush,
+.overworld-map__rock,
+.overworld-map__mountain,
+.overworld-map__river,
+.overworld-map__ice,
+.overworld-map__island,
+.overworld-map__foliage {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.overworld-map__ruin {
+  width: 76px;
+  height: 120px;
+  border-radius: 20px 20px 8px 8px;
+  background: linear-gradient(180deg, rgba(190, 205, 191, 0.28), rgba(79, 104, 90, 0.32));
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+  opacity: 0.24;
+}
+
+.overworld-map__ruin--left {
+  left: 9%;
+  top: 48%;
+  transform: rotate(-8deg);
+}
+
+.overworld-map__ruin--right {
+  right: 28%;
+  top: 10%;
+  transform: rotate(10deg) scale(0.74);
+}
+
+.overworld-map__grass {
+  width: 180px;
+  height: 72px;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at center, rgba(142, 234, 117, 0.42), rgba(41, 120, 72, 0.04) 70%);
+  opacity: 0.22;
+}
+
+.overworld-map__grass--one {
+  left: 10%;
+  top: 18%;
+}
+
+.overworld-map__grass--two {
+  left: 44%;
+  top: 28%;
+}
+
+.overworld-map__grass--three {
+  right: 10%;
+  bottom: 12%;
+}
+
+.overworld-map__forest {
+  width: 210px;
+  height: 150px;
+  border-radius: 44% 56% 48% 52%;
+  background:
+    radial-gradient(circle at 20% 70%, rgba(20, 93, 50, 0.78) 0 18px, transparent 20px),
+    radial-gradient(circle at 40% 48%, rgba(38, 132, 70, 0.86) 0 26px, transparent 28px),
+    radial-gradient(circle at 66% 64%, rgba(24, 112, 63, 0.82) 0 23px, transparent 25px),
+    radial-gradient(circle at 78% 38%, rgba(53, 154, 84, 0.78) 0 22px, transparent 24px);
+  filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.18));
+}
+
+.overworld-map__forest--one {
+  left: 3%;
+  top: 8%;
+}
+
+.overworld-map__forest--two {
+  right: 5%;
+  top: 48%;
+  transform: scale(0.86) rotate(7deg);
+}
+
+.overworld-map__bush {
+  width: 96px;
+  height: 44px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 24% 56%, rgba(104, 210, 86, 0.68) 0 16px, transparent 18px),
+    radial-gradient(circle at 56% 42%, rgba(86, 183, 76, 0.78) 0 19px, transparent 21px),
+    radial-gradient(circle at 78% 60%, rgba(56, 146, 66, 0.72) 0 15px, transparent 17px);
+}
+
+.overworld-map__bush--one {
+  left: 35%;
+  bottom: 25%;
+}
+
+.overworld-map__bush--two {
+  right: 25%;
+  top: 21%;
+  transform: scale(1.2);
+}
+
+.overworld-map__rock {
+  width: 86px;
+  height: 52px;
+  border-radius: 46% 54% 44% 56%;
+  background: linear-gradient(145deg, rgba(214, 225, 216, 0.45), rgba(89, 108, 103, 0.42));
+  box-shadow: inset -10px -8px 0 rgba(0, 0, 0, 0.08);
+}
+
+.overworld-map__rock--one {
+  left: 58%;
+  top: 16%;
+  transform: rotate(-8deg);
+}
+
+.overworld-map__rock--two {
+  left: 14%;
+  bottom: 26%;
+  transform: scale(0.74) rotate(12deg);
+}
+
+.overworld-map__mountain {
+  width: 180px;
+  height: 150px;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0 18%, transparent 18%),
+    linear-gradient(145deg, rgba(80, 105, 122, 0.54), rgba(44, 61, 78, 0.44));
+  opacity: 0.78;
+}
+
+.overworld-map__mountain--one {
+  right: 6%;
+  top: 4%;
+}
+
+.overworld-map__mountain--two {
+  left: 43%;
+  top: 4%;
+  transform: scale(0.72);
+}
+
+.overworld-map__river {
+  left: 16%;
+  top: 32%;
+  width: 70%;
+  height: 96px;
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, rgba(172, 242, 255, 0), rgba(121, 218, 243, 0.48), rgba(172, 242, 255, 0));
+  transform: rotate(-18deg);
+  filter: blur(1px);
+  opacity: 0;
+}
+
+.overworld-map__ice {
+  width: 190px;
+  height: 92px;
+  border-radius: 40% 60% 46% 54%;
+  background:
+    radial-gradient(circle at 35% 34%, rgba(255, 255, 255, 0.62), transparent 24%),
+    linear-gradient(135deg, rgba(205, 249, 255, 0.62), rgba(97, 179, 211, 0.38));
+  opacity: 0;
+}
+
+.overworld-map__ice--one {
+  left: 9%;
+  top: 42%;
+}
+
+.overworld-map__ice--two {
+  right: 13%;
+  bottom: 18%;
+  transform: scale(0.82) rotate(-7deg);
+}
+
+.overworld-map__island {
+  width: 260px;
+  height: 180px;
+  border-radius: 48% 52% 43% 57%;
+  background:
+    radial-gradient(circle at 36% 28%, rgba(143, 223, 124, 0.58), transparent 24%),
+    linear-gradient(180deg, rgba(247, 218, 139, 0.88), rgba(191, 147, 76, 0.62));
+  box-shadow: 0 20px 34px rgba(0, 0, 0, 0.16);
+  opacity: 0;
+}
+
+.overworld-map__island--one {
+  left: 8%;
+  bottom: 12%;
+}
+
+.overworld-map__island--two {
+  right: 7%;
+  top: 18%;
+  transform: scale(0.96) rotate(-4deg);
+}
+
+.overworld-map__foliage {
+  z-index: 4;
+  width: 280px;
+  height: 180px;
+  opacity: 0.78;
+  background:
+    radial-gradient(circle at 22% 62%, rgba(36, 119, 54, 0.58) 0 20px, transparent 22px),
+    radial-gradient(circle at 38% 46%, rgba(55, 153, 72, 0.62) 0 28px, transparent 30px),
+    radial-gradient(circle at 62% 60%, rgba(26, 103, 50, 0.56) 0 25px, transparent 27px),
+    radial-gradient(circle at 78% 40%, rgba(84, 179, 86, 0.5) 0 23px, transparent 25px);
+  filter:
+    drop-shadow(0 18px 18px rgba(0, 0, 0, 0.22))
+    blur(0.2px);
+}
+
+.overworld-map__foliage--one {
+  left: 2%;
+  bottom: 7%;
+}
+
+.overworld-map__foliage--two {
+  right: 4%;
+  bottom: 19%;
+  transform: rotate(8deg) scale(1.15);
+}
+
+.overworld-map__foliage--three {
+  left: 42%;
+  top: 21%;
+  transform: rotate(-14deg) scale(0.85);
+}
+
+.overworld-panel--grove .overworld-map__forest,
+.overworld-panel--grove .overworld-map__bush {
+  opacity: 0.34;
+}
+
+.overworld-panel--shore .overworld-map__river {
+  opacity: 0.28;
+}
+
+.overworld-panel--shore .overworld-map__rock {
+  opacity: 0.42;
+}
+
+.overworld-panel--glacier .overworld-map__ice,
+.overworld-panel--glacier .overworld-map__mountain {
+  opacity: 0.34;
+}
+
+.overworld-panel--glacier .overworld-map__path {
+  background: linear-gradient(90deg, rgba(238, 255, 255, 0), rgba(238, 255, 255, 0.38), rgba(238, 255, 255, 0));
+}
+
+.overworld-panel--glacier .overworld-map__forest,
+.overworld-panel--glacier .overworld-map__bush,
+.overworld-panel--glacier .overworld-map__grass,
+.overworld-panel--glacier .overworld-map__ruin,
+.overworld-panel--glacier .overworld-map__lake {
+  opacity: 0.12;
+}
+
+.overworld-panel--islands .overworld-map__island,
+.overworld-panel--islands .overworld-map__river {
+  opacity: 0.18;
+}
+
+.overworld-panel--islands .overworld-map__path,
+.overworld-panel--islands .overworld-map__grass,
+.overworld-panel--islands .overworld-map__ruin,
+.overworld-panel--islands .overworld-map__forest,
+.overworld-panel--islands .overworld-map__bush,
+.overworld-panel--islands .overworld-map__mountain,
+.overworld-panel--islands .overworld-map__lake {
+  opacity: 0.12;
+}
+
+.world-object {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+  transform-origin: 50% 100%;
+  filter:
+    drop-shadow(0 18px 18px rgba(0, 0, 0, 0.24))
+    saturate(1.06);
+}
+
+.world-object::before,
+.world-object::after {
+  content: "";
+  position: absolute;
+  display: block;
+}
+
+.world-object--broad-tree::before,
+.world-object--pine-tree::before {
+  left: 4%;
+  right: 4%;
+  top: 0;
+  bottom: 19%;
+  border-radius: 52% 48% 46% 54%;
+  background:
+    radial-gradient(circle at 22% 68%, #2b7a3d 0 17%, transparent 18%),
+    radial-gradient(circle at 38% 34%, #6abc4b 0 22%, transparent 23%),
+    radial-gradient(circle at 62% 48%, #3f9b49 0 24%, transparent 25%),
+    radial-gradient(circle at 78% 68%, #236c37 0 18%, transparent 19%),
+    radial-gradient(circle at 52% 70%, #18552e 0 33%, transparent 34%);
+  box-shadow:
+    inset -18px -20px 28px rgba(0, 0, 0, 0.22),
+    inset 14px 18px 18px rgba(255, 244, 154, 0.14);
+}
+
+.world-object--broad-tree::after,
+.world-object--pine-tree::after {
+  left: 44%;
+  bottom: 0;
+  width: 13%;
+  height: 35%;
+  border-radius: 999px 999px 8px 8px;
+  background:
+    linear-gradient(90deg, rgba(78, 42, 18, 0.92), #8a5a2c 48%, #4f2f18 100%);
+  box-shadow: inset -4px 0 0 rgba(0, 0, 0, 0.18);
+}
+
+.world-object--pine-tree::before {
+  left: 11%;
+  right: 11%;
+  bottom: 13%;
+  border-radius: 18% 18% 48% 48%;
+  clip-path: polygon(50% 0, 76% 28%, 67% 28%, 88% 58%, 76% 58%, 100% 100%, 0 100%, 24% 58%, 12% 58%, 33% 28%, 24% 28%);
+  background:
+    linear-gradient(145deg, rgba(181, 240, 128, 0.72), transparent 34%),
+    linear-gradient(180deg, #4ca751 0%, #26723a 52%, #164f30 100%);
+}
+
+.world-object--bush::before {
+  inset: 14% 0 0;
+  border-radius: 50% 48% 45% 55%;
+  background:
+    radial-gradient(circle at 18% 66%, #3f9646 0 22%, transparent 23%),
+    radial-gradient(circle at 42% 42%, #79c94d 0 30%, transparent 31%),
+    radial-gradient(circle at 68% 58%, #4daa44 0 27%, transparent 28%),
+    radial-gradient(circle at 86% 72%, #2c783e 0 18%, transparent 19%),
+    linear-gradient(180deg, #51aa48, #1f6238);
+  box-shadow: inset -12px -10px 18px rgba(0, 0, 0, 0.18);
+}
+
+.world-object--moss-rock::before {
+  inset: 4% 0 0;
+  border-radius: 46% 54% 44% 56%;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(239, 255, 217, 0.7) 0 10%, transparent 11%),
+    radial-gradient(circle at 62% 20%, rgba(92, 155, 75, 0.78) 0 16%, transparent 17%),
+    linear-gradient(145deg, #c3cfc0 0%, #7f9789 48%, #3d514f 100%);
+  box-shadow:
+    inset -18px -14px 0 rgba(0, 0, 0, 0.12),
+    0 9px 16px rgba(0, 0, 0, 0.2);
+}
+
+.world-object--fallen-log::before {
+  left: 2%;
+  right: 2%;
+  top: 30%;
+  bottom: 18%;
+  border-radius: 999px;
+  background:
+    repeating-linear-gradient(90deg, rgba(73, 42, 18, 0.18) 0 8px, transparent 8px 16px),
+    linear-gradient(180deg, #a86b34 0%, #6f431f 100%);
+  box-shadow:
+    inset 0 6px 0 rgba(255, 214, 122, 0.18),
+    inset 0 -8px 0 rgba(0, 0, 0, 0.2),
+    0 10px 14px rgba(0, 0, 0, 0.18);
+}
+
+.world-object--fallen-log::after {
+  left: 5%;
+  top: 28%;
+  width: 16%;
+  height: 58%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #d8a65c 0 34%, #7b461e 36% 100%);
+  box-shadow: 0 0 0 2px rgba(53, 31, 18, 0.34);
+}
+
+.world-object--stump::before {
+  left: 15%;
+  right: 15%;
+  top: 10%;
+  bottom: 2%;
+  border-radius: 46% 54% 36% 42%;
+  background:
+    radial-gradient(circle at 50% 20%, #d7aa62 0 31%, #7d4f24 32% 100%);
+  box-shadow:
+    inset -8px -8px 0 rgba(0, 0, 0, 0.16),
+    0 7px 10px rgba(0, 0, 0, 0.18);
+}
+
+.world-object--ruin::before {
+  inset: 0 8% 0;
+  border-radius: 20px 20px 8px 8px;
+  background:
+    linear-gradient(90deg, transparent 0 18%, rgba(0, 0, 0, 0.18) 18% 22%, transparent 22% 78%, rgba(0, 0, 0, 0.16) 78% 82%, transparent 82%),
+    linear-gradient(180deg, #b7c3a7, #607863);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.16),
+    inset -14px -14px 0 rgba(0, 0, 0, 0.14);
+}
+
+.world-object--broad-tree,
+.world-object--pine-tree,
+.world-object--bush,
+.world-object--moss-rock,
+.world-object--fallen-log,
+.world-object--log-bridge,
+.world-object--stump {
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.world-object--broad-tree {
+  background-image: url("/assets/world/props/broad-tree.png");
+}
+
+.world-object--pine-tree {
+  background-image: url("/assets/world/props/pine-tree.png");
+}
+
+.world-object--bush {
+  background-image: url("/assets/world/props/bush.png");
+}
+
+.world-object--moss-rock {
+  background-image: url("/assets/world/props/moss-rock.png");
+}
+
+.world-object--fallen-log {
+  background-image: url("/assets/world/props/fallen-log.png");
+}
+
+.world-object--log-bridge {
+  background-image: url("/assets/world/props/log-bridge.png");
+  filter:
+    drop-shadow(0 8px 10px rgba(0, 0, 0, 0.18))
+    saturate(1.02);
+}
+
+.world-object--stump {
+  background-image: url("/assets/world/props/stump.png");
+}
+
+.world-object--broad-tree::before,
+.world-object--broad-tree::after,
+.world-object--pine-tree::before,
+.world-object--pine-tree::after,
+.world-object--bush::before,
+.world-object--bush::after,
+.world-object--moss-rock::before,
+.world-object--moss-rock::after,
+.world-object--fallen-log::before,
+.world-object--fallen-log::after,
+.world-object--log-bridge::before,
+.world-object--log-bridge::after,
+.world-object--stump::before,
+.world-object--stump::after {
+  display: none;
+}
+
+.world-debug-toggle {
+  position: absolute;
+  right: 0.8rem;
+  top: 0.8rem;
+  z-index: 35;
+  border: 1px solid rgba(157, 190, 255, 0.24);
+  border-radius: 999px;
+  padding: 0.44rem 0.66rem;
+  background: rgba(5, 11, 24, 0.58);
+  color: #dbe7ff;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(14px);
+}
+
+.world-debug-toggle--active {
+  border-color: rgba(216, 255, 114, 0.55);
+  background: rgba(216, 255, 114, 0.18);
+  color: #f4ffd0;
+}
+
+.world-debug-legend {
+  position: absolute;
+  left: 0.8rem;
+  top: 0.8rem;
+  z-index: 35;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  max-width: calc(100% - 6.5rem);
+  pointer-events: none;
+}
+
+.world-debug-legend__item {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 0.26rem 0.48rem;
+  background: rgba(5, 11, 24, 0.58);
+  color: #eaf0ff;
+  font-size: 0.62rem;
+  font-weight: 800;
+  backdrop-filter: blur(14px);
+}
+
+.world-debug-legend__item::before {
+  content: "";
+  display: inline-block;
+  width: 0.56rem;
+  height: 0.56rem;
+  margin-right: 0.32rem;
+  border-radius: 999px;
+  vertical-align: -0.08rem;
+}
+
+.world-debug-legend__item--blocked::before {
+  background: rgba(79, 185, 255, 0.68);
+}
+
+.world-debug-legend__item--bridge::before {
+  background: rgba(126, 255, 141, 0.72);
+}
+
+.world-debug-legend__item--object::before {
+  background: rgba(255, 216, 91, 0.72);
+}
+
+.world-debug-zone {
+  position: absolute;
+  z-index: 9999;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.06);
+  mix-blend-mode: screen;
+}
+
+.world-debug-zone--ellipse {
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.world-debug-zone--polygon {
+  border-radius: 0;
+}
+
+.world-debug-zone--rect {
+  border-radius: 10px;
+}
+
+.world-debug-zone--allowed {
+  border-color: rgba(126, 255, 141, 0.46);
+  background: rgba(126, 255, 141, 0.08);
+}
+
+.world-debug-zone--blocked {
+  border-color: rgba(104, 207, 255, 0.62);
+  background: rgba(59, 171, 255, 0.18);
+}
+
+.world-debug-zone--object {
+  border-color: rgba(255, 216, 91, 0.58);
+  background: rgba(255, 216, 91, 0.14);
+}
+
+.world-debug-zone--bridge {
+  border-color: rgba(126, 255, 141, 0.72);
+  background: rgba(126, 255, 141, 0.2);
+}
+
+.world-bridge-v2 {
+  position: absolute;
+  display: block;
+  background: url("/assets/world/props/log-bridge-wide.png") center / contain no-repeat;
+  filter:
+    drop-shadow(0 12px 14px rgba(0, 0, 0, 0.22))
+    saturate(1.04);
+  pointer-events: none;
+}
+
+.world-bridge-v2::before {
+  content: "";
+  position: absolute;
+  inset: 19% 2% 15%;
+  z-index: -1;
+  border-radius: 999px;
+  background: rgba(33, 22, 14, 0.18);
+  filter: blur(5px);
+}
+
+.world-boat {
+  position: absolute;
+  z-index: 3;
+  width: 72px;
+  height: 46px;
+  border: 0;
+  border-radius: 55% 45% 50% 50%;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0 16%, transparent 16%),
+    linear-gradient(135deg, #b9733c, #6f3d22);
+  box-shadow:
+    inset 0 -8px 0 rgba(0, 0, 0, 0.18),
+    0 12px 18px rgba(0, 0, 0, 0.2);
+  color: #fff7df;
+  transform: translate(-50%, -50%);
+}
+
+.world-boat::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 38px;
+  width: 3px;
+  height: 44px;
+  border-radius: 999px;
+  background: rgba(83, 52, 32, 0.88);
+}
+
+.world-boat::after {
+  content: "";
+  position: absolute;
+  left: calc(50% + 3px);
+  bottom: 52px;
+  width: 34px;
+  height: 30px;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  background: rgba(245, 255, 226, 0.88);
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.18));
+}
+
+.world-boat span {
+  position: absolute;
+  left: 50%;
+  bottom: -1.1rem;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  padding: 0.14rem 0.42rem;
+  background: rgba(5, 9, 19, 0.72);
+  color: #f8fbff;
+  font-size: 0.66rem;
+  white-space: nowrap;
+}
+
+.world-bridge {
+  position: absolute;
+  z-index: 3;
+  border-radius: 999px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(122, 84, 47, 0.95) 0 12px,
+      rgba(80, 52, 31, 0.95) 12px 17px
+    );
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 239, 186, 0.18),
+    0 12px 22px rgba(0, 0, 0, 0.18);
+  transform: translate(-50%, -50%) rotate(-8deg);
+}
+
+.world-bridge--ellipse {
+  border-radius: 50%;
+}
+
+.overworld-panel--grove .world-bridge {
+  display: none;
+}
+
+.world-pokemon {
+  position: absolute;
+  z-index: 3;
+  width: 76px;
+  height: 76px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.world-pokemon--hidden {
+  opacity: 0.18;
+  transform: translate(-50%, -50%) scale(0.62);
+  filter:
+    blur(1.2px)
+    saturate(0.78)
+    brightness(0.72);
+}
+
+.world-pokemon--scouted {
+  opacity: 0.48;
+  transform: translate(-50%, -50%) scale(0.82);
+  filter:
+    saturate(0.82)
+    brightness(0.86)
+    drop-shadow(0 8px 10px rgba(0, 0, 0, 0.22));
+}
+
+.world-pokemon:hover,
+.world-pokemon--nearby {
+  transform: translate(-50%, -50%) scale(1.14);
+  filter: drop-shadow(0 0 18px rgba(216, 255, 114, 0.36));
+}
+
+.world-pokemon--nearby {
+  animation: nearbyPokemonSignal 1.1s ease-in-out infinite alternate;
+}
+
+.world-pokemon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.world-pokemon span {
+  position: absolute;
+  left: 50%;
+  bottom: -0.7rem;
+  transform: translateX(-50%);
+  padding: 0.16rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(5, 9, 19, 0.72);
+  color: #f5f8ff;
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.world-pokemon--hidden span,
+.world-pokemon--scouted span {
+  display: none;
+}
+
+.world-trainer {
+  position: absolute;
+  z-index: 5;
+  width: 92px;
+  height: 132px;
+  transform: translate(-50%, -90%);
+  transition: left 0.18s ease, top 0.18s ease;
+}
+
+.world-companion {
+  position: absolute;
+  z-index: 4;
+  width: 64px;
+  height: 64px;
+  transform: translate(-118%, -62%);
+  transition: left 0.18s ease, top 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+}
+
+.world-companion--back {
+  transform: translate(18%, -60%) scale(0.92);
+}
+
+.world-companion--left {
+  transform: translate(32%, -58%) scale(0.96);
+}
+
+.world-companion--right {
+  transform: translate(-142%, -58%) scale(0.96);
+}
+
+.world-companion img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 10px 10px rgba(0, 0, 0, 0.26))
+    drop-shadow(0 0 10px rgba(216, 255, 114, 0.12));
+}
+
+.world-companion::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  z-index: -1;
+  width: 38px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.26);
+  filter: blur(3px);
+  transform: translateX(-50%);
+}
+
+.world-companion--walking img {
+  animation: companionStep 0.36s ease-in-out infinite alternate;
+}
+
+.trainer-avatar {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.trainer-avatar__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  image-rendering: auto;
+  filter:
+    drop-shadow(0 14px 12px rgba(0, 0, 0, 0.24))
+    drop-shadow(0 0 12px rgba(195, 255, 198, 0.08));
+  user-select: none;
+}
+
+.world-trainer::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  z-index: -1;
+  width: 52px;
+  height: 15px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.28);
+  filter: blur(3px);
+  transform: translateX(-50%);
+}
+
+.world-trainer--walking .trainer-avatar {
+  animation: trainerSpriteStep 0.58s ease-in-out infinite alternate;
+}
+
+.world-trainer__shadow,
+.world-trainer__body,
+.world-trainer__head,
+.world-trainer__cap,
+.world-trainer__bag,
+.world-trainer__arm,
+.world-trainer__leg {
+  position: absolute;
+  display: block;
+}
+
+.world-trainer__shadow {
+  left: 7px;
+  bottom: -4px;
+  width: 42px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.28);
+  filter: blur(2px);
+}
+
+.world-trainer__body {
+  left: 16px;
+  bottom: 10px;
+  width: 24px;
+  height: 36px;
+  border-radius: 11px 11px 8px 8px;
+  background: linear-gradient(180deg, #f6f8ff 0 42%, #cf3f52 42% 100%);
+  box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.14);
+}
+
+.world-trainer--walking .world-trainer__body {
+  animation: trainerWalkBody 0.26s ease-in-out infinite alternate;
+}
+
+.world-trainer__head {
+  left: 17px;
+  top: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffd6a2;
+}
+
+.world-trainer__cap {
+  left: 12px;
+  top: 0;
+  width: 32px;
+  height: 17px;
+  border-radius: 16px 16px 8px 8px;
+  background: linear-gradient(90deg, #f4f7ff 0 48%, #da334f 48% 100%);
+  box-shadow: 9px 8px 0 -5px rgba(0, 0, 0, 0.34);
+}
+
+.world-trainer__bag {
+  right: 7px;
+  bottom: 21px;
+  width: 13px;
+  height: 18px;
+  border-radius: 4px 7px 7px 4px;
+  background: #41526d;
+}
+
+.world-trainer__arm {
+  bottom: 25px;
+  width: 7px;
+  height: 24px;
+  border-radius: 999px;
+  background: #f4f7ff;
+  transform-origin: top center;
+}
+
+.world-trainer__arm--left {
+  left: 10px;
+  transform: rotate(16deg);
+}
+
+.world-trainer__arm--right {
+  right: 10px;
+  transform: rotate(-16deg);
+}
+
+.world-trainer--walking .world-trainer__arm--left {
+  animation: trainerWalkArmLeft 0.42s ease-in-out infinite;
+}
+
+.world-trainer--walking .world-trainer__arm--right {
+  animation: trainerWalkArmRight 0.42s ease-in-out infinite;
+}
+
+.world-trainer__leg {
+  bottom: 2px;
+  width: 8px;
+  height: 18px;
+  border-radius: 999px;
+  background: #253554;
+  transform-origin: top center;
+}
+
+.world-trainer__leg--left {
+  left: 18px;
+}
+
+.world-trainer__leg--right {
+  right: 17px;
+}
+
+.world-trainer--walking .world-trainer__leg--left {
+  animation: trainerWalkLegLeft 0.42s ease-in-out infinite;
+}
+
+.world-trainer--walking .world-trainer__leg--right {
+  animation: trainerWalkLegRight 0.42s ease-in-out infinite;
+}
+
+.wild-focus {
+  position: absolute;
+  z-index: 5;
+  right: 1rem;
+  bottom: 1rem;
+  width: min(360px, calc(100% - 2rem));
+  display: grid;
+  grid-template-columns: 116px 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.85rem;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(7, 13, 28, 0.84);
+  box-shadow: 0 18px 52px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(18px);
+  animation: wildFocusArrive 0.32s ease-out both;
+}
+
+.wild-focus img {
+  grid-row: span 2;
+  width: 116px;
+  height: 116px;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.28));
+}
+
+.wild-focus div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.wild-focus span,
+.wild-focus small {
+  color: var(--text-dim);
+}
+
+.wild-focus strong {
+  font-family: "Aldrich", sans-serif;
+  font-size: 1.15rem;
+}
+
+.wild-focus button {
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 0.52rem 0.75rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4f6fb;
+  font-weight: 700;
+}
+
+.wild-focus button:last-child {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4f6fb;
+}
+
+.wild-focus button:nth-of-type(2) {
+  background: var(--primary);
+  color: #07101e;
+}
+
+.wild-focus--aggressive {
+  border-color: rgba(255, 127, 127, 0.42);
+}
+
+.boat-focus {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  z-index: 6;
+  display: grid;
+  gap: 0.25rem;
+  width: min(260px, calc(100% - 2rem));
+  padding: 0.75rem 0.85rem;
+  border: 1px solid rgba(157, 223, 255, 0.28);
+  border-radius: 20px;
+  background: rgba(7, 20, 34, 0.78);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(18px);
+}
+
+.boat-focus span {
+  color: var(--text-dim);
+  font-size: 0.72rem;
+}
+
+.boat-focus strong {
+  font-family: "Aldrich", sans-serif;
+}
+
+.boat-focus button {
+  justify-self: start;
+  border: 1px solid rgba(216, 255, 114, 0.32);
+  border-radius: 999px;
+  padding: 0.45rem 0.7rem;
+  background: rgba(216, 255, 114, 0.14);
+  color: #f7ffd8;
+  font-weight: 800;
+}
+
+.overworld-controls {
+  display: none;
+  justify-items: center;
+  gap: 0.22rem;
+}
+
+.overworld-controls div {
+  display: flex;
+  gap: 0.22rem;
+}
+
+.overworld-controls button {
+  min-width: 46px;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 0.35rem 0.48rem;
+  background: rgba(5, 11, 24, 0.5);
+  color: #f4f6fb;
+  font-size: 0.68rem;
+  font-weight: 800;
+  backdrop-filter: blur(14px);
+}
+
+@keyframes trainerSpriteStep {
+  from {
+    transform: translateY(0) scaleX(1);
+  }
+
+  to {
+    transform: translateY(-3px) scaleX(1.015);
+  }
+}
+
+@keyframes companionStep {
+  from {
+    transform: translateY(0) rotate(-2deg);
+  }
+
+  to {
+    transform: translateY(-4px) rotate(3deg) scale(1.04);
+  }
+}
+
+@keyframes nearbyPokemonSignal {
+  from {
+    filter:
+      drop-shadow(0 0 12px rgba(216, 255, 114, 0.26))
+      saturate(1);
+  }
+
+  to {
+    filter:
+      drop-shadow(0 0 26px rgba(216, 255, 114, 0.56))
+      saturate(1.18);
+  }
+}
+
+@keyframes wildFocusArrive {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes trainerWalkBody {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes trainerWalkArmLeft {
+  0%,
+  100% {
+    transform: rotate(20deg);
+  }
+
+  50% {
+    transform: rotate(-18deg);
+  }
+}
+
+@keyframes trainerWalkArmRight {
+  0%,
+  100% {
+    transform: rotate(-20deg);
+  }
+
+  50% {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes trainerWalkLegLeft {
+  0%,
+  100% {
+    transform: rotate(-18deg);
+  }
+
+  50% {
+    transform: rotate(20deg);
+  }
+}
+
+@keyframes trainerWalkLegRight {
+  0%,
+  100% {
+    transform: rotate(18deg);
+  }
+
+  50% {
+    transform: rotate(-20deg);
+  }
+}
+
+.dashboard-grid {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+  grid-template-columns: minmax(320px, 360px) minmax(0, 1.55fr);
+}
+
+.panel {
+  padding: 1.25rem;
+}
+
+.panel--stacked {
+  display: grid;
+  gap: 1rem;
+}
+
+.panel--trainer {
+  align-self: start;
+}
+
+.panel--battle {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding: 1rem 1rem 1.2rem;
+}
+
+.panel--battle .panel-header {
+  justify-content: center;
+  text-align: center;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: start;
+}
+
+.panel-header--compact {
+  margin-top: 0.3rem;
+}
+
+.battle-visual-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem;
+  margin: 0 auto;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.battle-visual-toggle__button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.55rem 0.95rem;
+  background: transparent;
+  color: var(--text-dim);
+  font-weight: 600;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.battle-visual-toggle__button:hover {
+  color: #f3f7ff;
+}
+
+.battle-visual-toggle__button--active {
+  background: rgba(216, 255, 114, 0.14);
+  color: #f7ffd8;
+  box-shadow: 0 0 0 1px rgba(216, 255, 114, 0.2) inset;
+}
+
+.panel-copy {
+  margin: 0.45rem 0 0;
+  color: var(--text-dim);
+}
+
+.starter-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1rem;
+}
+
+.starter-card {
+  padding: 1.1rem;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at top, rgba(216, 255, 114, 0.1), transparent 35%),
+    var(--panel-strong);
+  color: inherit;
+  text-align: left;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.starter-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(216, 255, 114, 0.34);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+}
+
+.starter-card img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  animation: allyFloat 4.8s ease-in-out infinite;
+}
+
+.starter-card__body {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.starter-card p {
+  margin: 0.2rem 0 0;
+  color: var(--text-dim);
+}
+
+.pokemon-card {
+  display: grid;
+  gap: 1rem;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at top right, rgba(141, 198, 63, 0.11), transparent 25%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+  border: 1px solid var(--line);
+  padding: 1rem;
+  overflow: hidden;
+}
+
+.pokemon-card--highlight {
+  border-color: rgba(216, 255, 114, 0.32);
+  box-shadow: inset 0 0 0 1px rgba(216, 255, 114, 0.06);
+}
+
+.pokemon-card__header {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: start;
+}
+
+.pokemon-card__subtitle {
+  margin: 0.25rem 0 0;
+  color: var(--text-dim);
+}
+
+.level-badge {
+  padding: 0.45rem 0.8rem;
+  background: rgba(255, 202, 84, 0.12);
+  color: #ffe39a;
+  white-space: nowrap;
+}
+
+.pokemon-card__content {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
+  align-items: center;
+}
+
+.pokemon-card__media {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 20px;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  min-height: 210px;
+  display: grid;
+  place-items: center;
+}
+
+.pokemon-card__aura {
+  position: absolute;
+  inset: auto 12% 6%;
+  height: 32px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(216, 255, 114, 0.5), transparent 68%);
+  filter: blur(12px);
+  opacity: 0.38;
+  animation: auraPulse 3.6s ease-in-out infinite;
+}
+
+.pokemon-card__media::after {
+  content: "";
+  position: absolute;
+  inset: auto 21% 7%;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(3, 8, 17, 0.5);
+  filter: blur(10px);
+  z-index: 0;
+}
+
+.pokemon-card__sprite {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 190px;
+  aspect-ratio: 1;
+  object-fit: contain;
+  transform-origin: center bottom;
+  will-change: transform, filter;
+}
+
+.pokemon-card--ally .pokemon-card__sprite {
+  animation: allyFloat 3.8s ease-in-out infinite;
+}
+
+.pokemon-card--wild .pokemon-card__sprite {
+  animation: wildFloat 4.4s ease-in-out infinite;
+}
+
+.pokemon-card--wild .pokemon-card__aura {
+  background: radial-gradient(circle, rgba(255, 202, 84, 0.42), transparent 68%);
+}
+
+.pokemon-card--motion-train .pokemon-card__sprite {
+  animation: trainBounce 0.76s cubic-bezier(0.2, 0.9, 0.18, 1);
+}
+
+.pokemon-card--motion-feed .pokemon-card__sprite {
+  animation: feedSway 0.76s ease-in-out;
+}
+
+.pokemon-card--ally.pokemon-card--motion-attack .pokemon-card__sprite {
+  animation: allyAttack 0.46s cubic-bezier(0.25, 0.9, 0.2, 1);
+}
+
+.pokemon-card--wild.pokemon-card--motion-attack .pokemon-card__sprite {
+  animation: wildAttack 0.46s cubic-bezier(0.25, 0.9, 0.2, 1);
+}
+
+.pokemon-card--motion-hit .pokemon-card__sprite {
+  animation: impactShake 0.42s ease-in-out;
+  filter: brightness(1.15);
+}
+
+.pokemon-card--motion-encounter .pokemon-card__sprite {
+  animation: encounterRise 0.98s cubic-bezier(0.2, 0.84, 0.22, 1);
+}
+
+.pokemon-card--motion-evolve .pokemon-card__sprite {
+  animation: evolvePulse 1.6s ease-in-out;
+}
+
+.pokemon-card--motion-evolve .pokemon-card__aura {
+  animation: evolveAura 1.6s ease-in-out;
+}
+
+.pokemon-card__details {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.type-row,
+.moves-preview__list,
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.type-pill {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.84rem;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.type-pill--grass,
+.type-pill--bug {
+  background: rgba(141, 198, 63, 0.16);
+}
+
+.type-pill--fire {
+  background: rgba(255, 155, 108, 0.16);
+}
+
+.type-pill--water,
+.type-pill--ice {
+  background: rgba(122, 196, 255, 0.16);
+}
+
+.type-pill--electric {
+  background: rgba(255, 202, 84, 0.16);
+}
+
+.type-pill--poison,
+.type-pill--psychic {
+  background: rgba(245, 120, 191, 0.14);
+}
+
+.type-pill--ground,
+.type-pill--rock,
+.type-pill--normal,
+.type-pill--fighting {
+  background: rgba(191, 158, 128, 0.15);
+}
+
+.type-pill--flying {
+  background: rgba(173, 190, 255, 0.15);
+}
+
+.hp-block {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.hp-block__labels {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-dim);
+  font-size: 0.92rem;
+}
+
+.hp-bar {
+  position: relative;
+  width: 100%;
+  height: 11px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hp-bar__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--hp);
+  transition: width 0.35s ease;
+}
+
+.stat-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.stat-grid div,
+.progress-panel div {
+  padding: 0.8rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.stat-grid span,
+.progress-panel span {
+  display: block;
+  color: var(--text-dim);
+  font-size: 0.82rem;
+}
+
+.stat-grid strong,
+.progress-panel strong {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 1rem;
+}
+
+.move-pill {
+  padding: 0.38rem 0.7rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: #d8e1f8;
+  font-size: 0.86rem;
+}
+
+.progress-panel {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.roster-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.roster-card {
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  color: inherit;
+  padding: 0.8rem 0.9rem;
+}
+
+.roster-card--active {
+  border-color: rgba(216, 255, 114, 0.35);
+  background: rgba(216, 255, 114, 0.08);
+}
+
+.roster-card img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.roster-card--active img {
+  animation: allyFloat 3.1s ease-in-out infinite;
+}
+
+.roster-card strong,
+.roster-card span {
+  display: block;
+}
+
+.roster-card span {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.empty-state {
+  display: grid;
+  gap: 1rem;
+  place-items: start;
+  border-radius: 22px;
+  padding: 1.2rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed var(--line-strong);
+}
+
+.attack-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.attack-button,
+.button {
+  border: 0;
+  border-radius: 16px;
+  transition:
+    transform 0.18s ease,
+    opacity 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.attack-button {
+  padding: 0.9rem 1rem;
+  text-align: left;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+}
+
+.attack-button strong,
+.attack-button span {
+  display: block;
+}
+
+.attack-button span {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.85rem 1.1rem;
+  text-decoration: none;
+  color: #06101f;
+  font-weight: 700;
+}
+
+.button--primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-strong) 100%);
+}
+
+.button--secondary {
+  background: linear-gradient(135deg, var(--secondary) 0%, #ffe39a 100%);
+}
+
+.button--ghost {
+  background: rgba(255, 255, 255, 0.06);
+  color: #eef3ff;
+  border: 1px solid var(--line);
+}
+
+.button:hover,
+.attack-button:hover,
+.starter-card:hover,
+.roster-card:hover {
+  transform: translateY(-1px);
+}
+
+.button:disabled,
+.attack-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.battle-scene {
+  display: grid;
+  gap: 0.9rem;
+  width: min(100%, 1040px);
+  margin: 0 auto;
+}
+
+.game-battle .battle-scene {
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+  padding: 0.35rem 0.65rem calc(0.55rem + env(safe-area-inset-bottom));
+  grid-template-rows: minmax(390px, 1fr) auto auto;
+  gap: 0.55rem;
+}
+
+.battle-scene__stage {
+  position: relative;
+  overflow: hidden;
+  min-height: 680px;
+  border-radius: 26px;
+  border: 1px solid rgba(157, 190, 255, 0.2);
+  background:
+    radial-gradient(circle at 18% 14%, rgba(127, 210, 255, 0.24), transparent 16%),
+    radial-gradient(circle at 82% 18%, rgba(255, 209, 112, 0.18), transparent 18%),
+    radial-gradient(circle at 50% 72%, rgba(99, 216, 159, 0.12), transparent 20%),
+    linear-gradient(180deg, #0b1430 0%, #16274f 26%, #24406c 54%, #102c33 55%, #10252a 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+  isolation: isolate;
+}
+
+.game-battle .battle-scene__stage {
+  min-height: 0;
+  height: 100%;
+  border-radius: 24px;
+}
+
+.game-battle .battle-scene__enemy {
+  top: 11%;
+  right: 7%;
+}
+
+.game-battle .battle-scene__ally {
+  bottom: 4%;
+  left: 3%;
+}
+
+.game-battle .battle-scene__ground--enemy {
+  top: 33%;
+  right: 6%;
+  width: 210px;
+}
+
+.game-battle .battle-scene__ground--ally {
+  bottom: 7%;
+  left: 3%;
+  width: 245px;
+}
+
+.game-battle .battle-actor {
+  width: clamp(178px, 34vh, 235px);
+  height: clamp(178px, 34vh, 235px);
+}
+
+.game-battle .battle-actor--enemy {
+  width: clamp(184px, 35vh, 240px);
+  height: clamp(184px, 35vh, 240px);
+}
+
+.game-battle .battle-hud {
+  width: min(215px, 45%);
+  padding: 0.62rem 0.72rem;
+  border-radius: 17px;
+}
+
+.game-battle .battle-hud--left {
+  top: 14px;
+  left: 14px;
+}
+
+.game-battle .battle-hud--right {
+  right: 14px;
+  bottom: 18px;
+}
+
+.game-battle .battle-hud__name {
+  margin: 0.12rem 0 0.28rem;
+  font-size: 0.95rem;
+}
+
+.game-battle .battle-hud__label,
+.game-battle .battle-hud__level,
+.game-battle .battle-hud__hp span,
+.game-battle .battle-hud__hp strong {
+  font-size: 0.68rem;
+  letter-spacing: 0.09em;
+}
+
+.game-battle .battle-hud__hp {
+  gap: 0.45rem;
+}
+
+.game-battle .battle-hud__hp-bar {
+  height: 8px;
+}
+
+.battle-scene__sky {
+  position: absolute;
+  inset: 0 0 42% 0;
+  overflow: hidden;
+}
+
+.battle-scene__stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, 0.05), transparent 22%, transparent 70%, rgba(255, 255, 255, 0.04)),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.02) 0,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px,
+      transparent 74px
+    );
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.battle-scene__stage--camera-player-attack {
+  animation: cameraPunchIn 0.36s ease-out;
+}
+
+.battle-scene__stage--camera-enemy-attack {
+  animation: cameraRecoil 0.38s ease-out;
+}
+
+.battle-scene__stage--camera-impact {
+  animation: cameraImpact 0.28s ease-out;
+}
+
+.battle-scene__stage--faint-enemy::after,
+.battle-scene__stage--faint-ally::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.08), rgba(5, 10, 19, 0.22) 60%, rgba(5, 10, 19, 0.34) 100%);
+  animation: faintOverlay 0.85s ease-out forwards;
+}
+
+.battle-scene__moon,
+.battle-scene__aurora,
+.battle-scene__nebula,
+.battle-scene__stars {
+  position: absolute;
+  pointer-events: none;
+}
+
+.battle-scene__drift {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.battle-scene__drift span {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(122, 196, 255, 0.2) 55%, transparent 70%);
+  box-shadow: 0 0 22px rgba(122, 196, 255, 0.32);
+  animation: driftParticle 10s linear infinite;
+}
+
+.battle-scene__drift span:nth-child(1) {
+  left: 14%;
+  top: 16%;
+  animation-duration: 11s;
+}
+
+.battle-scene__drift span:nth-child(2) {
+  left: 28%;
+  top: 28%;
+  width: 8px;
+  height: 8px;
+  animation-duration: 8.5s;
+  animation-delay: -1.4s;
+}
+
+.battle-scene__drift span:nth-child(3) {
+  right: 18%;
+  top: 22%;
+  width: 12px;
+  height: 12px;
+  animation-duration: 9.5s;
+  animation-delay: -2.1s;
+}
+
+.battle-scene__drift span:nth-child(4) {
+  right: 30%;
+  top: 38%;
+  width: 6px;
+  height: 6px;
+  animation-duration: 7.8s;
+  animation-delay: -0.8s;
+}
+
+.battle-scene__drift span:nth-child(5) {
+  left: 46%;
+  top: 18%;
+  width: 9px;
+  height: 9px;
+  animation-duration: 10.2s;
+  animation-delay: -3.4s;
+}
+
+.battle-scene__aurora {
+  top: 2%;
+  width: 42%;
+  height: 42%;
+  border-radius: 50%;
+  filter: blur(20px);
+  mix-blend-mode: screen;
+  opacity: 0.42;
+  animation: auroraFlow 10s ease-in-out infinite alternate;
+}
+
+.battle-scene__aurora--left {
+  left: -6%;
+  background:
+    radial-gradient(circle at 35% 45%, rgba(122, 196, 255, 0.42), transparent 58%),
+    radial-gradient(circle at 62% 38%, rgba(99, 249, 206, 0.24), transparent 56%);
+}
+
+.battle-scene__aurora--right {
+  right: -4%;
+  top: 8%;
+  width: 36%;
+  background:
+    radial-gradient(circle at 45% 42%, rgba(255, 231, 134, 0.26), transparent 56%),
+    radial-gradient(circle at 68% 30%, rgba(196, 140, 255, 0.18), transparent 60%);
+  animation-duration: 12s;
+  animation-delay: -3s;
+}
+
+.battle-scene__moon {
+  top: 22px;
+  right: 34px;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.96), rgba(240, 247, 255, 0.82) 58%, rgba(240, 247, 255, 0.12) 72%, transparent 73%);
+  box-shadow: 0 0 30px rgba(214, 231, 255, 0.28);
+}
+
+.battle-scene__nebula {
+  width: 190px;
+  height: 94px;
+  filter: blur(16px);
+  opacity: 0.45;
+}
+
+.battle-scene__nebula--left {
+  top: 34px;
+  left: 40px;
+  background: rgba(122, 196, 255, 0.22);
+}
+
+.battle-scene__nebula--right {
+  top: 72px;
+  right: 110px;
+  background: rgba(255, 202, 84, 0.16);
+}
+
+.battle-scene__stars {
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 10% 30%, rgba(255, 255, 255, 0.9) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 28% 18%, rgba(255, 255, 255, 0.7) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 52% 22%, rgba(255, 255, 255, 0.75) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 74% 16%, rgba(255, 255, 255, 0.8) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 88% 28%, rgba(255, 255, 255, 0.65) 0 1px, transparent 1.5px);
+}
+
+.battle-scene__ground {
+  position: absolute;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, rgba(120, 244, 204, 0.26), rgba(43, 139, 132, 0.5) 45%, rgba(14, 31, 44, 0.86) 100%);
+  box-shadow:
+    0 26px 40px rgba(0, 0, 0, 0.34),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.05),
+    0 0 46px rgba(85, 231, 197, 0.12);
+}
+
+.battle-scene__ground--enemy {
+  top: 31%;
+  right: 13%;
+  width: 240px;
+  height: 70px;
+}
+
+.battle-scene__ground--ally {
+  bottom: 11%;
+  left: 9%;
+  width: 300px;
+  height: 84px;
+}
+
+.battle-scene__enemy,
+.battle-scene__ally {
+  position: absolute;
+  z-index: 2;
+  will-change: transform;
+}
+
+.battle-scene__enemy {
+  --fighter-dir: -1;
+  top: 16%;
+  right: 12%;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.battle-scene__ally {
+  --fighter-dir: 1;
+  bottom: 12%;
+  left: 8%;
+}
+
+.battle-scene__stage--capture .battle-scene__enemy {
+  transform: translateY(8px);
+}
+
+.battle-scene__stage--capture-shake-1 .battle-scene__enemy,
+.battle-scene__stage--capture-shake-2 .battle-scene__enemy,
+.battle-scene__stage--capture-shake-3 .battle-scene__enemy,
+.battle-scene__stage--capture-success .battle-scene__enemy {
+  opacity: 0.08;
+}
+
+.battle-scene__stage--capture-fail .battle-scene__enemy {
+  opacity: 1;
+  transform: translateY(-8px) scale(1.04);
+}
+
+.battle-scene__stage--evolution-charge,
+.battle-scene__stage--evolution-flash,
+.battle-scene__stage--evolution-complete {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+    inset 0 0 38px rgba(216, 255, 114, 0.08);
+}
+
+.battle-scene__enemy--waiting {
+  top: 30%;
+  right: 13%;
+}
+
+.battle-scene__fighter--advance-slash {
+  animation: fighterAdvanceSlash 1.78s cubic-bezier(0.2, 0.84, 0.18, 1);
+}
+
+.battle-scene__fighter--advance-rush {
+  animation: fighterAdvanceRush 1.72s cubic-bezier(0.18, 0.88, 0.18, 1);
+}
+
+.battle-scene__fighter--advance-tail {
+  animation: fighterAdvanceTail 1.9s cubic-bezier(0.18, 0.86, 0.18, 1);
+}
+
+.battle-scene__fighter--advance-beam {
+  animation: fighterAdvanceBeam 1.86s cubic-bezier(0.18, 0.86, 0.18, 1);
+}
+
+.battle-scene__fighter--advance-bolt {
+  animation: fighterAdvanceBolt 1.84s cubic-bezier(0.18, 0.88, 0.18, 1);
+}
+
+.battle-scene__fighter--advance-wave {
+  animation: fighterAdvanceWave 1.78s cubic-bezier(0.18, 0.86, 0.18, 1);
+}
+
+.battle-scene__fighter--advance-leaf {
+  animation: fighterAdvanceLeaf 1.78s cubic-bezier(0.18, 0.86, 0.18, 1);
+}
+
+.battle-scene__fighter--advance-burst {
+  animation: fighterAdvanceBurst 1.84s cubic-bezier(0.18, 0.86, 0.18, 1);
+}
+
+.battle-scene__mist {
+  position: absolute;
+  inset: auto 0 0;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: 999px;
+  filter: blur(18px);
+}
+
+.battle-scene__mist--far {
+  left: 8%;
+  bottom: 23%;
+  width: 38%;
+  height: 14%;
+  background: linear-gradient(90deg, rgba(117, 220, 255, 0.12), rgba(117, 220, 255, 0));
+  animation: mistFlowFar 8.5s ease-in-out infinite alternate;
+}
+
+.battle-scene__mist--near {
+  right: 5%;
+  bottom: 10%;
+  width: 42%;
+  height: 18%;
+  background: linear-gradient(270deg, rgba(176, 255, 211, 0.16), rgba(176, 255, 211, 0));
+  animation: mistFlowNear 11s ease-in-out infinite alternate;
+}
+
+.battle-scene__floor-glow {
+  position: absolute;
+  inset: auto 0 0;
+  height: 42%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    linear-gradient(180deg, rgba(122, 196, 255, 0), rgba(83, 163, 255, 0.08) 36%, rgba(11, 24, 38, 0.22) 100%),
+    radial-gradient(circle at center, rgba(122, 196, 255, 0.12), transparent 58%);
+  opacity: 0.9;
+}
+
+.battle-scene__wild-grass {
+  display: flex;
+  gap: 0.35rem;
+  align-items: end;
+  opacity: 0.78;
+}
+
+.battle-scene__wild-grass span {
+  width: 18px;
+  height: 42px;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(180deg, #95ea6f 0%, #34673a 100%);
+  transform-origin: bottom center;
+  animation: grassSway 1.8s ease-in-out infinite;
+}
+
+.battle-scene__wild-grass span:nth-child(2) {
+  height: 34px;
+  animation-delay: 0.18s;
+}
+
+.battle-scene__wild-grass span:nth-child(3) {
+  height: 46px;
+  animation-delay: 0.32s;
+}
+
+.battle-actor {
+  position: relative;
+  --attack-dir: 1;
+  --attack-tilt: 1;
+  width: 288px;
+  height: 288px;
+  display: grid;
+  place-items: center;
+  transform-origin: center bottom;
+  will-change: transform, filter, opacity;
+}
+
+.battle-actor--enemy {
+  --attack-dir: -1;
+  --attack-tilt: -1;
+  width: 300px;
+  height: 300px;
+}
+
+.battle-actor__glow,
+.battle-actor__ring,
+.battle-actor__art-shell {
+  position: absolute;
+}
+
+.battle-actor__glow {
+  inset: 28% 18% 8%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.18), rgba(122, 196, 255, 0.18) 30%, rgba(122, 196, 255, 0.02) 65%, transparent 72%);
+  filter: blur(18px);
+  opacity: 0.72;
+}
+
+.battle-actor__ring {
+  inset: 24% 20% 10%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 0 0 8px rgba(255, 255, 255, 0.02),
+    0 0 30px rgba(122, 196, 255, 0.12);
+}
+
+.battle-actor__art-shell {
+  inset: 0;
+  pointer-events: none;
+}
+
+.battle-actor__sprite {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter:
+    drop-shadow(0 18px 24px rgba(0, 0, 0, 0.34))
+    saturate(1.08)
+    contrast(1.04);
+}
+
+.pose-pokemon {
+  position: absolute;
+  inset: -12% -10% -4%;
+  display: grid;
+  place-items: end center;
+  pointer-events: none;
+  transform-origin: center bottom;
+  filter:
+    drop-shadow(0 18px 24px rgba(0, 0, 0, 0.34))
+    saturate(1.08)
+    contrast(1.03);
+  will-change: transform, filter;
+}
+
+.pose-pokemon--ally {
+  transform: scaleX(-1);
+}
+
+.pose-pokemon__image {
+  width: 122%;
+  height: 122%;
+  object-fit: contain;
+  object-position: center bottom;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.battle-actor--idle .pose-pokemon__image {
+  animation: posePokemonBreath 3.4s ease-in-out infinite;
+}
+
+.battle-actor--hit .pose-pokemon,
+.battle-actor--faint .pose-pokemon {
+  filter:
+    drop-shadow(0 16px 22px rgba(0, 0, 0, 0.36))
+    saturate(0.92)
+    brightness(1.08);
+}
+
+.battle-actor--attack-bolt .pose-pokemon--charge-electric .pose-pokemon__image,
+.battle-actor--attack-bolt .pose-pokemon--release-electric .pose-pokemon__image {
+  animation: posePokemonElectricPulse 0.42s ease-in-out infinite;
+}
+
+.battle-actor--attack-rush .pose-pokemon--dash .pose-pokemon__image,
+.battle-actor--attack-slash .pose-pokemon--dash .pose-pokemon__image {
+  animation: posePokemonDashStretch 0.34s ease-in-out infinite;
+}
+
+.battle-actor--attack-tail .pose-pokemon--iron-tail-swing .pose-pokemon__image {
+  animation: posePokemonTailSnap 0.44s ease-in-out infinite;
+}
+
+.battle-actor__art-shell--ally {
+  transform: scaleX(-1);
+}
+
+.battle-actor__slice {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: contain;
+  transform-origin: center bottom;
+  filter:
+    drop-shadow(0 18px 24px rgba(0, 0, 0, 0.34))
+    saturate(1.06)
+    contrast(1.03);
+  will-change: transform, filter, opacity;
+}
+
+.battle-actor__slice--top {
+  clip-path: inset(0 0 54% 0);
+  transform-origin: center 38%;
+}
+
+.battle-actor__slice--mid {
+  clip-path: inset(28% 0 26% 0);
+  transform-origin: center 58%;
+}
+
+.battle-actor__slice--bottom {
+  clip-path: inset(52% 0 0 0);
+  transform-origin: center 92%;
+}
+
+.rigged-pokemon {
+  position: absolute;
+  inset: 1% 3% 0 3%;
+  transform-origin: center bottom;
+  filter:
+    drop-shadow(0 18px 24px rgba(0, 0, 0, 0.34))
+    saturate(1.08)
+    contrast(1.04);
+  will-change: transform;
+}
+
+.rigged-pokemon--ally {
+  transform: scaleX(-1);
+}
+
+.rigged-pokemon span,
+.rigged-pokemon span::before,
+.rigged-pokemon span::after {
+  position: absolute;
+  display: block;
+  content: "";
+}
+
+.rigged-pokemon--pikachu {
+  --pikachu-yellow: #ffd44e;
+  --pikachu-yellow-light: #ffe886;
+  --pikachu-yellow-deep: #e8aa26;
+  --pikachu-shadow: #b6781e;
+  --pikachu-brown: #5f3d22;
+  --pikachu-red: #ee5b48;
+  --pikachu-line: rgba(65, 42, 19, 0.22);
+}
+
+.rigged-pokemon__tail {
+  right: 1%;
+  top: 25%;
+  width: 53%;
+  height: 48%;
+  z-index: 1;
+  transform-origin: 16% 76%;
+  transform: rotate(16deg);
+}
+
+.rigged-pokemon__tail::before {
+  left: 8%;
+  bottom: 8%;
+  width: 21%;
+  height: 19%;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #8a592e, var(--pikachu-brown) 72%);
+  transform: rotate(-20deg);
+}
+
+.rigged-pokemon__tail span {
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.38), transparent 28%),
+    linear-gradient(135deg, var(--pikachu-yellow-light) 0%, var(--pikachu-yellow) 36%, var(--pikachu-yellow-deep) 100%);
+  clip-path: polygon(2% 67%, 25% 67%, 22% 49%, 48% 48%, 42% 28%, 70% 27%, 61% 5%, 98% 35%, 76% 44%, 85% 69%, 58% 70%, 61% 92%, 30% 87%, 34% 75%);
+  filter:
+    drop-shadow(0 10px 12px rgba(0, 0, 0, 0.22))
+    drop-shadow(0 0 1px rgba(83, 51, 17, 0.28));
+}
+
+.rigged-pokemon__ear {
+  top: 1%;
+  width: 12%;
+  height: 39%;
+  z-index: 5;
+  border-radius: 70% 70% 52% 52%;
+  background:
+    linear-gradient(180deg, #2b2118 0 25%, transparent 25%),
+    linear-gradient(180deg, var(--pikachu-yellow-light), var(--pikachu-yellow-deep));
+  clip-path: polygon(42% 0, 78% 8%, 92% 100%, 16% 100%, 22% 14%);
+  transform-origin: center bottom;
+  box-shadow: inset 0 0 0 1px var(--pikachu-line);
+}
+
+.rigged-pokemon__ear--left {
+  left: 29%;
+  transform: rotate(-20deg);
+}
+
+.rigged-pokemon__ear--right {
+  right: 28%;
+  transform: rotate(24deg);
+}
+
+.rigged-pokemon__body {
+  left: 31%;
+  top: 39%;
+  width: 36%;
+  height: 43%;
+  z-index: 3;
+  border-radius: 48% 45% 38% 42%;
+  background:
+    radial-gradient(circle at 34% 23%, rgba(255, 255, 255, 0.34), transparent 26%),
+    linear-gradient(145deg, var(--pikachu-yellow-light) 0%, var(--pikachu-yellow) 53%, var(--pikachu-yellow-deep) 100%);
+  box-shadow:
+    inset -12px -15px 0 rgba(176, 120, 30, 0.14),
+    inset 0 0 0 1px var(--pikachu-line);
+  transform: rotate(-2deg);
+}
+
+.rigged-pokemon__body::before,
+.rigged-pokemon__body::after {
+  right: 0;
+  width: 22%;
+  height: 5%;
+  border-radius: 999px 0 0 999px;
+  background: rgba(96, 61, 34, 0.34);
+  transform: rotate(-16deg);
+}
+
+.rigged-pokemon__body::before {
+  top: 28%;
+}
+
+.rigged-pokemon__body::after {
+  top: 39%;
+  right: 2%;
+  width: 18%;
+}
+
+.rigged-pokemon__belly {
+  left: 39%;
+  top: 59%;
+  width: 19%;
+  height: 17%;
+  z-index: 4;
+  border-radius: 50%;
+  background: rgba(255, 239, 145, 0.34);
+}
+
+.rigged-pokemon__head {
+  left: 28.5%;
+  top: 20%;
+  width: 42%;
+  height: 34%;
+  z-index: 6;
+  border-radius: 50% 48% 43% 45%;
+  background:
+    radial-gradient(circle at 32% 25%, rgba(255, 255, 255, 0.35), transparent 24%),
+    linear-gradient(145deg, var(--pikachu-yellow-light) 0%, var(--pikachu-yellow) 54%, var(--pikachu-yellow-deep) 100%);
+  box-shadow:
+    inset -9px -9px 0 rgba(176, 120, 30, 0.12),
+    inset 0 0 0 1px var(--pikachu-line);
+  transform-origin: center 78%;
+  transform: rotate(-1deg);
+}
+
+.rigged-pokemon__arm {
+  top: 50%;
+  width: 10%;
+  height: 20%;
+  z-index: 5;
+  border-radius: 70% 70% 55% 55%;
+  background: linear-gradient(180deg, var(--pikachu-yellow-light), var(--pikachu-yellow-deep));
+  transform-origin: center top;
+  box-shadow: inset 0 0 0 1px var(--pikachu-line);
+  clip-path: polygon(18% 0, 84% 0, 100% 70%, 72% 100%, 24% 96%, 0 68%);
+}
+
+.rigged-pokemon__arm--left {
+  left: 25%;
+  transform: rotate(31deg);
+}
+
+.rigged-pokemon__arm--right {
+  right: 25%;
+  transform: rotate(-31deg);
+}
+
+.rigged-pokemon__leg {
+  top: 78%;
+  width: 15%;
+  height: 11%;
+  z-index: 2;
+  border-radius: 70% 48% 52% 70%;
+  background: linear-gradient(180deg, #ffdf63, var(--pikachu-yellow-deep));
+  box-shadow: inset 0 0 0 1px var(--pikachu-line);
+  transform-origin: center center;
+  clip-path: polygon(2% 46%, 58% 8%, 100% 50%, 76% 88%, 14% 92%);
+}
+
+.rigged-pokemon__leg--left {
+  left: 34%;
+  transform: rotate(-15deg);
+}
+
+.rigged-pokemon__leg--right {
+  right: 34%;
+  transform: rotate(13deg);
+}
+
+.rigged-pokemon__eye {
+  top: 33%;
+  width: 5.8%;
+  height: 7%;
+  z-index: 7;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, #ffffff 0 19%, transparent 20%),
+    #1d1720;
+  box-shadow: 0 1px 1px rgba(46, 26, 14, 0.24);
+}
+
+.rigged-pokemon__eye--left {
+  left: 39.5%;
+}
+
+.rigged-pokemon__eye--right {
+  right: 37.5%;
+}
+
+.rigged-pokemon__cheek {
+  top: 43.5%;
+  width: 7.4%;
+  height: 7.6%;
+  z-index: 7;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff8a72, var(--pikachu-red));
+  box-shadow: inset 0 0 0 1px rgba(96, 34, 26, 0.18);
+}
+
+.rigged-pokemon__cheek--left {
+  left: 33.5%;
+}
+
+.rigged-pokemon__cheek--right {
+  right: 31.5%;
+}
+
+.rigged-pokemon__mouth {
+  left: 46.3%;
+  top: 44.5%;
+  width: 8.5%;
+  height: 7.5%;
+  z-index: 8;
+  border-radius: 18% 18% 48% 48%;
+  background:
+    radial-gradient(ellipse at 52% 78%, #f58a7f 0 26%, transparent 28%),
+    #4e2d28;
+  clip-path: polygon(14% 0, 48% 38%, 86% 0, 72% 100%, 24% 100%);
+}
+
+.rigged-pokemon__mouth::before {
+  left: 44%;
+  top: -20%;
+  width: 12%;
+  height: 28%;
+  border-radius: 50%;
+  background: rgba(57, 36, 25, 0.62);
+}
+
+.battle-actor--idle .rigged-pokemon__tail {
+  animation: rigPikachuTailIdle 2.8s ease-in-out infinite;
+}
+
+.battle-actor--idle .rigged-pokemon__ear--left {
+  animation: rigPikachuEarLeftIdle 3.4s ease-in-out infinite;
+}
+
+.battle-actor--idle .rigged-pokemon__ear--right {
+  animation: rigPikachuEarRightIdle 3.1s ease-in-out infinite;
+}
+
+.battle-actor--attack-bolt .rigged-pokemon__tail {
+  animation: rigPikachuTailBolt 0.58s ease-out;
+}
+
+.battle-actor--attack-bolt .rigged-pokemon__ear {
+  animation: rigPikachuEarJolt 0.58s ease-out;
+}
+
+.battle-actor--attack-bolt .rigged-pokemon__arm--left,
+.battle-actor--attack-bolt .rigged-pokemon__arm--right {
+  animation: rigPikachuArmsSpark 0.58s ease-out;
+}
+
+.battle-actor--attack-rush .rigged-pokemon__arm--left,
+.battle-actor--attack-rush .rigged-pokemon__arm--right,
+.battle-actor--attack-slash .rigged-pokemon__arm--left,
+.battle-actor--attack-slash .rigged-pokemon__arm--right {
+  animation: rigPikachuArmsDash 0.52s ease-out;
+}
+
+.battle-actor--attack-rush .rigged-pokemon__leg--left,
+.battle-actor--attack-rush .rigged-pokemon__leg--right,
+.battle-actor--attack-slash .rigged-pokemon__leg--left,
+.battle-actor--attack-slash .rigged-pokemon__leg--right {
+  animation: rigPikachuLegsDash 0.52s ease-out;
+}
+
+.battle-actor--attack-tail .rigged-pokemon__tail {
+  animation: rigPikachuIronTail 0.72s cubic-bezier(0.18, 0.92, 0.22, 1);
+}
+
+.battle-actor--attack-tail .rigged-pokemon__tail span {
+  animation: rigPikachuIronTailGlow 0.72s ease-out;
+}
+
+.battle-actor--attack-tail .rigged-pokemon__body,
+.battle-actor--attack-tail .rigged-pokemon__head {
+  animation: rigPikachuTailBodyTwist 0.72s ease-out;
+}
+
+.battle-actor--attack-beam .rigged-pokemon__arm--left,
+.battle-actor--attack-beam .rigged-pokemon__arm--right,
+.battle-actor--attack-burst .rigged-pokemon__arm--left,
+.battle-actor--attack-burst .rigged-pokemon__arm--right {
+  animation: rigPikachuArmsCharge 0.62s ease-out;
+}
+
+.battle-actor--attack-wave .rigged-pokemon__arm--left,
+.battle-actor--attack-wave .rigged-pokemon__arm--right,
+.battle-actor--attack-leaf .rigged-pokemon__arm--left,
+.battle-actor--attack-leaf .rigged-pokemon__arm--right {
+  animation: rigPikachuArmsSweep 0.62s ease-out;
+}
+
+.texture-rig {
+  position: absolute;
+  inset: 0;
+  transform-origin: center bottom;
+  filter:
+    drop-shadow(0 18px 24px rgba(0, 0, 0, 0.34))
+    saturate(1.08)
+    contrast(1.04);
+  will-change: transform;
+}
+
+.texture-rig--ally {
+  transform: scaleX(-1);
+}
+
+.texture-rig__base,
+.texture-rig__part {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background-image: var(--rig-texture);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  will-change: transform, filter, opacity;
+}
+
+.texture-rig__base {
+  opacity: 1;
+  transition: opacity 0.18s ease;
+}
+
+.texture-rig__part {
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+
+.battle-actor--attack .texture-rig__base {
+  opacity: 0;
+}
+
+.battle-actor--attack .texture-rig__part {
+  opacity: 1;
+}
+
+.texture-rig__part--tail {
+  z-index: 1;
+  clip-path: polygon(54% 23%, 96% 0, 100% 50%, 67% 70%, 55% 86%, 43% 72%, 50% 58%, 42% 47%);
+  transform-origin: 48% 64%;
+}
+
+.texture-rig__part--body {
+  z-index: 4;
+  clip-path: polygon(29% 35%, 46% 29%, 62% 34%, 70% 50%, 68% 80%, 59% 95%, 38% 96%, 24% 82%, 17% 60%);
+  transform-origin: 45% 76%;
+}
+
+.texture-rig__part--head {
+  z-index: 7;
+  clip-path: polygon(16% 0, 50% 2%, 75% 6%, 86% 26%, 82% 47%, 70% 59%, 45% 62%, 22% 54%, 5% 34%, 4% 14%);
+  transform-origin: 47% 47%;
+}
+
+.texture-rig__part--ear-left {
+  z-index: 8;
+  clip-path: polygon(14% 0, 35% 0, 45% 37%, 34% 60%, 20% 50%);
+  transform-origin: 31% 48%;
+}
+
+.texture-rig__part--ear-right {
+  z-index: 8;
+  clip-path: polygon(45% 7%, 87% 7%, 74% 44%, 57% 55%, 48% 34%);
+  transform-origin: 57% 43%;
+}
+
+.texture-rig__part--arm-left {
+  z-index: 5;
+  clip-path: polygon(1% 48%, 22% 42%, 30% 52%, 24% 67%, 4% 76%);
+  transform-origin: 25% 52%;
+}
+
+.texture-rig__part--arm-right {
+  z-index: 5;
+  clip-path: polygon(68% 45%, 84% 45%, 89% 61%, 79% 75%, 65% 67%);
+  transform-origin: 68% 52%;
+}
+
+.texture-rig__part--leg-left {
+  z-index: 2;
+  clip-path: polygon(28% 77%, 44% 80%, 43% 100%, 27% 100%, 18% 90%);
+  transform-origin: 38% 86%;
+}
+
+.texture-rig__part--leg-right {
+  z-index: 2;
+  clip-path: polygon(50% 78%, 66% 78%, 75% 90%, 68% 100%, 52% 98%);
+  transform-origin: 56% 86%;
+}
+
+.battle-actor--idle .texture-rig__part--tail {
+  animation: none;
+}
+
+.battle-actor--idle .texture-rig__part--ear-left {
+  animation: none;
+}
+
+.battle-actor--idle .texture-rig__part--ear-right {
+  animation: none;
+}
+
+.battle-actor--attack-bolt .texture-rig__part--tail {
+  animation: texturePikachuTailBolt 1.84s cubic-bezier(0.18, 0.86, 0.18, 1);
+}
+
+.battle-actor--attack-bolt .texture-rig__part--ear-left,
+.battle-actor--attack-bolt .texture-rig__part--ear-right {
+  animation: texturePikachuEarJolt 1.84s cubic-bezier(0.18, 0.86, 0.18, 1);
+}
+
+.battle-actor--attack-bolt .texture-rig__part--arm-left,
+.battle-actor--attack-beam .texture-rig__part--arm-left,
+.battle-actor--attack-burst .texture-rig__part--arm-left {
+  animation: texturePikachuArmChargeLeft 1.86s cubic-bezier(0.18, 0.86, 0.18, 1);
+}
+
+.battle-actor--attack-bolt .texture-rig__part--arm-right,
+.battle-actor--attack-beam .texture-rig__part--arm-right,
+.battle-actor--attack-burst .texture-rig__part--arm-right {
+  animation: texturePikachuArmChargeRight 1.86s cubic-bezier(0.18, 0.86, 0.18, 1);
+}
+
+.battle-actor--attack-rush .texture-rig__part--arm-left,
+.battle-actor--attack-slash .texture-rig__part--arm-left {
+  animation: texturePikachuArmDashLeft 1.72s cubic-bezier(0.18, 0.88, 0.18, 1);
+}
+
+.battle-actor--attack-rush .texture-rig__part--arm-right,
+.battle-actor--attack-slash .texture-rig__part--arm-right {
+  animation: texturePikachuArmDashRight 1.72s cubic-bezier(0.18, 0.88, 0.18, 1);
+}
+
+.battle-actor--attack-rush .texture-rig__part--leg-left,
+.battle-actor--attack-slash .texture-rig__part--leg-left {
+  animation: texturePikachuLegDashLeft 1.72s cubic-bezier(0.18, 0.88, 0.18, 1);
+}
+
+.battle-actor--attack-rush .texture-rig__part--leg-right,
+.battle-actor--attack-slash .texture-rig__part--leg-right {
+  animation: texturePikachuLegDashRight 1.72s cubic-bezier(0.18, 0.88, 0.18, 1);
+}
+
+.battle-actor--attack-wave .texture-rig__part--arm-left,
+.battle-actor--attack-leaf .texture-rig__part--arm-left {
+  animation: texturePikachuArmSweepLeft 1.78s cubic-bezier(0.18, 0.86, 0.18, 1);
+}
+
+.battle-actor--attack-wave .texture-rig__part--arm-right,
+.battle-actor--attack-leaf .texture-rig__part--arm-right {
+  animation: texturePikachuArmSweepRight 1.78s cubic-bezier(0.18, 0.86, 0.18, 1);
+}
+
+.battle-actor--attack-tail .texture-rig__part--tail {
+  animation: texturePikachuIronTail 1.9s cubic-bezier(0.18, 0.86, 0.18, 1);
+}
+
+.battle-actor--attack-tail .texture-rig__part--tail::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(182, 219, 255, 0.25));
+  clip-path: inherit;
+  mix-blend-mode: screen;
+  animation: texturePikachuIronTailGlow 1.9s ease-out;
+}
+
+.battle-actor--attack-tail .texture-rig__part--body,
+.battle-actor--attack-tail .texture-rig__part--head {
+  animation: texturePikachuTailBodyTwist 1.9s cubic-bezier(0.18, 0.86, 0.18, 1);
+}
+
+.battle-actor--ally .battle-actor__glow {
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.16), rgba(145, 255, 205, 0.16) 30%, rgba(145, 255, 205, 0.02) 65%, transparent 72%);
+}
+
+.battle-actor--ally .battle-actor__ring {
+  box-shadow:
+    0 0 0 8px rgba(255, 255, 255, 0.02),
+    0 0 34px rgba(145, 255, 205, 0.12);
+}
+
+.battle-actor--ally.battle-actor--idle {
+  animation: modernIdleAlly 3.4s ease-in-out infinite;
+}
+
+.battle-actor--enemy.battle-actor--idle {
+  animation: modernIdleEnemy 3.8s ease-in-out infinite;
+}
+
+.battle-actor--ally.battle-actor--attack:not([class*="battle-actor--attack-"]) {
+  animation: modernAttackAlly 0.42s cubic-bezier(0.22, 0.88, 0.24, 1);
+}
+
+.battle-actor--enemy.battle-actor--attack:not([class*="battle-actor--attack-"]) {
+  animation: modernAttackEnemy 0.42s cubic-bezier(0.22, 0.88, 0.24, 1);
+}
+
+.battle-actor[class*="battle-actor--attack-"] .battle-actor__glow {
+  opacity: 0.96;
+}
+
+.battle-actor[class*="battle-actor--attack-"] .battle-actor__ring {
+  opacity: 0.9;
+}
+
+.battle-actor--attack-slash {
+  animation: modernAttackSlash 1.78s cubic-bezier(0.2, 0.84, 0.18, 1);
+}
+
+.battle-actor--attack-rush {
+  animation: modernAttackRush 1.72s cubic-bezier(0.18, 0.88, 0.18, 1);
+}
+
+.battle-actor--attack-tail {
+  animation: modernAttackTail 1.9s cubic-bezier(0.18, 0.86, 0.18, 1);
+}
+
+.battle-actor--attack-beam {
+  animation: modernAttackBeam 1.86s cubic-bezier(0.18, 0.86, 0.18, 1);
+}
+
+.battle-actor--attack-bolt {
+  animation: modernAttackBolt 1.84s cubic-bezier(0.18, 0.88, 0.18, 1);
+}
+
+.battle-actor--attack-wave {
+  animation: modernAttackWave 1.78s cubic-bezier(0.18, 0.86, 0.18, 1);
+}
+
+.battle-actor--attack-leaf {
+  animation: modernAttackLeaf 1.78s cubic-bezier(0.18, 0.86, 0.18, 1);
+}
+
+.battle-actor--attack-burst {
+  animation: modernAttackBurst 1.84s cubic-bezier(0.18, 0.86, 0.18, 1);
+}
+
+.battle-actor--attack-beam .battle-actor__glow,
+.battle-actor--attack-burst .battle-actor__glow,
+.battle-actor--attack-bolt .battle-actor__glow {
+  animation: actorAttackGlowPulse 1.72s ease-out;
+}
+
+.battle-actor--attack-beam .battle-actor__ring,
+.battle-actor--attack-burst .battle-actor__ring,
+.battle-actor--attack-wave .battle-actor__ring {
+  animation: actorAttackRingPulse 1.78s ease-out;
+}
+
+.battle-actor--attack-slash .battle-actor__art-shell,
+.battle-actor--attack-rush .battle-actor__art-shell,
+.battle-actor--attack-tail .battle-actor__art-shell {
+  animation: actorAttackArtSnap 1.62s ease-out;
+}
+
+.battle-actor--attack-beam .battle-actor__art-shell,
+.battle-actor--attack-bolt .battle-actor__art-shell,
+.battle-actor--attack-burst .battle-actor__art-shell,
+.battle-actor--attack-wave .battle-actor__art-shell,
+.battle-actor--attack-leaf .battle-actor__art-shell {
+  animation: actorAttackArtCharge 1.7s ease-out;
+}
+
+.battle-actor--attack-slash .battle-actor__slice--top,
+.battle-actor--attack-rush .battle-actor__slice--top,
+.battle-actor--attack-tail .battle-actor__slice--top {
+  animation: actorSliceMeleeTop 1.62s ease-out;
+}
+
+.battle-actor--attack-slash .battle-actor__slice--mid,
+.battle-actor--attack-rush .battle-actor__slice--mid,
+.battle-actor--attack-tail .battle-actor__slice--mid {
+  animation: actorSliceMeleeMid 1.62s ease-out;
+}
+
+.battle-actor--attack-slash .battle-actor__slice--bottom,
+.battle-actor--attack-rush .battle-actor__slice--bottom,
+.battle-actor--attack-tail .battle-actor__slice--bottom {
+  animation: actorSliceMeleeBottom 1.62s ease-out;
+}
+
+.battle-actor--attack-beam .battle-actor__slice--top,
+.battle-actor--attack-bolt .battle-actor__slice--top,
+.battle-actor--attack-burst .battle-actor__slice--top {
+  animation: actorSliceCastTop 1.72s ease-out;
+}
+
+.battle-actor--attack-beam .battle-actor__slice--mid,
+.battle-actor--attack-bolt .battle-actor__slice--mid,
+.battle-actor--attack-burst .battle-actor__slice--mid {
+  animation: actorSliceCastMid 1.72s ease-out;
+}
+
+.battle-actor--attack-beam .battle-actor__slice--bottom,
+.battle-actor--attack-bolt .battle-actor__slice--bottom,
+.battle-actor--attack-burst .battle-actor__slice--bottom {
+  animation: actorSliceCastBottom 1.72s ease-out;
+}
+
+.battle-actor--attack-wave .battle-actor__slice--top,
+.battle-actor--attack-leaf .battle-actor__slice--top {
+  animation: actorSliceSweepTop 1.72s ease-out;
+}
+
+.battle-actor--attack-wave .battle-actor__slice--mid,
+.battle-actor--attack-leaf .battle-actor__slice--mid {
+  animation: actorSliceSweepMid 1.72s ease-out;
+}
+
+.battle-actor--attack-wave .battle-actor__slice--bottom,
+.battle-actor--attack-leaf .battle-actor__slice--bottom {
+  animation: actorSliceSweepBottom 1.72s ease-out;
+}
+
+.battle-actor--hit {
+  animation: modernHit 0.38s ease-in-out;
+}
+
+.battle-actor--encounter {
+  animation: modernSpawn 0.92s ease-out;
+}
+
+.battle-actor--train {
+  animation: modernTrain 0.76s ease-in-out;
+}
+
+.battle-actor--feed {
+  animation: modernFeed 0.78s ease-in-out;
+}
+
+.battle-actor--evolve {
+  animation: modernEvolve 1.6s ease-in-out;
+}
+
+.battle-actor--hit .battle-actor__glow {
+  opacity: 1;
+}
+
+.battle-actor--faint {
+  animation: modernFaint 0.92s ease-in forwards;
+}
+
+.battle-hud {
+  position: absolute;
+  z-index: 3;
+  width: min(250px, 46%);
+  padding: 0.9rem 1rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06)),
+    rgba(8, 14, 28, 0.56);
+  color: #eef4ff;
+  box-shadow:
+    0 18px 34px rgba(0, 0, 0, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+}
+
+.battle-hud--left {
+  top: 24px;
+  left: 20px;
+}
+
+.battle-hud--right {
+  right: 18px;
+  bottom: 20px;
+}
+
+.battle-hud__topline,
+.battle-hud__hp {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.battle-hud__topline {
+  justify-content: space-between;
+}
+
+.battle-hud__label,
+.battle-hud__level,
+.battle-hud__hp span,
+.battle-hud__hp strong {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.battle-hud__name {
+  display: block;
+  margin: 0.2rem 0 0.45rem;
+  font-family: "Aldrich", sans-serif;
+  font-size: 1.06rem;
+}
+
+.battle-hud__hp-bar {
+  flex: 1;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.battle-hud__hp-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #5fca67 0%, #b8eb68 100%);
+  transition: width 0.28s ease;
+}
+
+.battle-dialogue {
+  min-height: 88px;
+  padding: 1rem 1.1rem;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background:
+    linear-gradient(180deg, rgba(247, 251, 255, 0.14), rgba(255, 255, 255, 0.03)),
+    rgba(8, 12, 24, 0.56);
+  backdrop-filter: blur(14px);
+  width: min(100%, 940px);
+  width: min(100%, 1040px);
+  margin: 0 auto;
+}
+
+.battle-dialogue p {
+  margin: 0;
+  font-family: "Aldrich", sans-serif;
+  line-height: 1.7;
+}
+
+.battle-dialogue--player {
+  border-color: rgba(141, 198, 63, 0.3);
+}
+
+.battle-dialogue--enemy {
+  border-color: rgba(255, 202, 84, 0.28);
+}
+
+.battle-commands {
+  display: grid;
+  gap: 0.9rem;
+  width: min(100%, 1040px);
+  margin: 0 auto;
+}
+
+.game-battle .battle-dialogue {
+  min-height: auto;
+  padding: 0.55rem 0.75rem;
+  border-radius: 16px;
+}
+
+.game-battle .battle-dialogue p {
+  font-size: 0.92rem;
+  line-height: 1.32;
+}
+
+.game-battle .battle-commands {
+  width: 100%;
+  gap: 0.45rem;
+}
+
+.game-battle .battle-commands__attacks {
+  gap: 0.42rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.game-battle .battle-command {
+  min-height: 58px;
+  padding: 0.55rem 0.65rem;
+  border-radius: 15px;
+}
+
+.game-battle .battle-command strong {
+  font-size: 0.94rem;
+  line-height: 1.05;
+}
+
+.game-battle .battle-command span {
+  margin-top: 0.12rem;
+  font-size: 0.66rem;
+}
+
+.game-battle .battle-command small {
+  margin-top: 0.16rem;
+  font-size: 0.76rem;
+}
+
+.game-battle .battle-commands__utility {
+  gap: 0.45rem;
+}
+
+.game-battle .battle-commands__utility .button {
+  flex: 1;
+  min-height: 46px;
+  padding: 0.62rem 0.75rem;
+}
+
+.battle-commands__attacks {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.battle-commands__utility,
+.battle-commands--scout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.battle-commands--scout {
+  padding: 1rem 1.1rem;
+  border-radius: 22px;
+  border: 1px dashed var(--line-strong);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.battle-commands--scout p {
+  margin: 0;
+  color: var(--text-dim);
+  max-width: 42ch;
+}
+
+.battle-command {
+  position: relative;
+  overflow: hidden;
+  padding: 0.95rem 1rem;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04)),
+    rgba(12, 18, 34, 0.58);
+  color: inherit;
+  text-align: left;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+}
+
+.battle-command:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.battle-command::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.08) 50%, transparent 100%);
+  transform: translateX(-120%);
+  transition: transform 0.32s ease;
+}
+
+.battle-command:hover::after {
+  transform: translateX(120%);
+}
+
+.battle-command:hover {
+  border-color: rgba(216, 255, 114, 0.22);
+  transform: translateY(-2px);
+}
+
+.battle-command strong,
+.battle-command span,
+.battle-command small {
+  display: block;
+}
+
+.battle-command span {
+  margin-top: 0.18rem;
+  color: var(--primary-strong);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.74rem;
+}
+
+.battle-command small {
+  margin-top: 0.38rem;
+  color: var(--text-dim);
+}
+
+.battle-scene__effect {
+  position: absolute;
+  pointer-events: none;
+  z-index: 4;
+  isolation: isolate;
+  --attack-core: #ffca54;
+  --attack-trace: rgba(255, 249, 214, 0.98);
+  --attack-glow: rgba(255, 202, 84, 0.42);
+}
+
+.battle-scene__effect::before,
+.battle-scene__effect::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.battle-scene__effect--cast {
+  width: 220px;
+  height: 96px;
+}
+
+.battle-scene__effect--cast.battle-scene__effect--ally {
+  left: 28%;
+  top: 47%;
+  transform-origin: left center;
+}
+
+.battle-scene__effect--cast.battle-scene__effect--enemy {
+  right: 21%;
+  top: 28%;
+  transform: scaleX(-1);
+  transform-origin: right center;
+}
+
+.battle-scene__effect--impact {
+  width: 128px;
+  height: 128px;
+}
+
+.battle-scene__effect--impact.battle-scene__effect--enemy {
+  right: 10%;
+  top: 18%;
+}
+
+.battle-scene__effect--impact.battle-scene__effect--ally {
+  left: 10%;
+  bottom: 16%;
+}
+
+.battle-scene__effect--cast.battle-scene__effect--slash {
+  width: 190px;
+  height: 62px;
+}
+
+.battle-scene__effect--cast.battle-scene__effect--slash::before {
+  inset: 18px 0 auto;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--attack-trace) 22%, var(--attack-core) 52%, rgba(255, 255, 255, 0));
+  transform: rotate(-18deg);
+  filter: drop-shadow(0 0 14px var(--attack-glow));
+  animation: effectCastSlash 1.22s ease-out forwards;
+}
+
+.battle-scene__effect--cast.battle-scene__effect--slash::after {
+  inset: auto 16px 10px 30px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.9), var(--attack-core), rgba(255, 255, 255, 0));
+  transform: rotate(-8deg);
+  animation: effectCastSlashEcho 1.32s ease-out forwards;
+}
+
+.battle-scene__effect--cast.battle-scene__effect--beam {
+  width: 270px;
+  height: 48px;
+}
+
+.battle-scene__effect--cast.battle-scene__effect--beam::before {
+  inset: 14px 20px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--attack-trace) 18%, var(--attack-core) 48%, rgba(255, 255, 255, 0));
+  filter: blur(1px) drop-shadow(0 0 16px var(--attack-glow));
+  animation: effectCastBeam 1.42s ease-out forwards;
+}
+
+.battle-scene__effect--cast.battle-scene__effect--beam::after {
+  width: 52px;
+  height: 52px;
+  top: -2px;
+  right: 2px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.98) 0%, var(--attack-trace) 36%, rgba(255, 255, 255, 0) 70%);
+  filter: blur(1px);
+  animation: effectCastBeamPulse 1.42s ease-out forwards;
+}
+
+.battle-scene__effect--cast.battle-scene__effect--bolt {
+  width: 220px;
+  height: 90px;
+}
+
+.battle-scene__effect--cast.battle-scene__effect--bolt::before {
+  inset: 8px 12px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--attack-trace) 18%, var(--attack-core) 42%, rgba(255, 255, 255, 0));
+  clip-path: polygon(0 52%, 18% 34%, 32% 48%, 48% 20%, 58% 34%, 72% 14%, 84% 32%, 100% 0, 82% 44%, 64% 30%, 52% 66%, 38% 48%, 18% 84%, 28% 60%);
+  filter: drop-shadow(0 0 18px var(--attack-glow));
+  animation: effectCastBolt 1.36s ease-out forwards;
+}
+
+.battle-scene__effect--cast.battle-scene__effect--bolt::after {
+  width: 42px;
+  height: 42px;
+  right: 4px;
+  top: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.96), var(--attack-core) 42%, rgba(255, 255, 255, 0) 72%);
+  box-shadow:
+    -18px -10px 0 -8px rgba(255, 255, 255, 0.72),
+    -8px 18px 0 -8px rgba(255, 255, 255, 0.62);
+  animation: effectCastSpark 1.24s ease-out forwards;
+}
+
+.battle-scene__effect--cast.battle-scene__effect--wave {
+  width: 220px;
+  height: 92px;
+}
+
+.battle-scene__effect--cast.battle-scene__effect--wave::before {
+  inset: 20px 8px 18px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 18% 50%, rgba(255, 255, 255, 0.92), transparent 18%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.9) 18%, var(--attack-core) 48%, rgba(255, 255, 255, 0));
+  filter: blur(0.6px) drop-shadow(0 0 18px var(--attack-glow));
+  transform: rotate(8deg);
+  animation: effectCastWave 1.32s ease-out forwards;
+}
+
+.battle-scene__effect--cast.battle-scene__effect--wave::after {
+  inset: 8px 24px auto auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0) 72%);
+  box-shadow:
+    -18px 16px 0 -10px rgba(255, 255, 255, 0.56),
+    -46px 8px 0 -14px rgba(255, 255, 255, 0.48);
+  animation: effectCastDroplets 1.32s ease-out forwards;
+}
+
+.battle-scene__effect--cast.battle-scene__effect--leaf {
+  width: 220px;
+  height: 88px;
+}
+
+.battle-scene__effect--cast.battle-scene__effect--leaf::before {
+  inset: 10px 4px 14px;
+  background:
+    radial-gradient(ellipse at 18% 62%, var(--attack-trace) 0 20%, rgba(255, 255, 255, 0) 21%),
+    radial-gradient(ellipse at 48% 36%, var(--attack-core) 0 18%, rgba(255, 255, 255, 0) 19%),
+    radial-gradient(ellipse at 78% 54%, rgba(255, 255, 255, 0.9) 0 16%, rgba(255, 255, 255, 0) 17%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(146, 245, 154, 0.2), rgba(255, 255, 255, 0));
+  filter: drop-shadow(0 0 14px var(--attack-glow));
+  transform: rotate(-10deg);
+  animation: effectCastLeaf 1.34s ease-out forwards;
+}
+
+.battle-scene__effect--cast.battle-scene__effect--leaf::after {
+  inset: 24px 12px auto 18px;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0));
+  transform: rotate(-14deg);
+  animation: effectCastLeafTrail 1.34s ease-out forwards;
+}
+
+.battle-scene__effect--cast.battle-scene__effect--burst {
+  width: 170px;
+  height: 120px;
+}
+
+.battle-scene__effect--cast.battle-scene__effect--burst::before {
+  width: 74px;
+  height: 74px;
+  left: 18px;
+  top: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 0%, var(--attack-trace) 32%, var(--attack-core) 56%, rgba(255, 255, 255, 0) 74%);
+  filter: drop-shadow(0 0 18px var(--attack-glow));
+  animation: effectCastBurst 1.36s cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
+}
+
+.battle-scene__effect--cast.battle-scene__effect--burst::after {
+  width: 80px;
+  height: 80px;
+  left: 12px;
+  top: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.52);
+  animation: effectCastBurstRing 1.36s ease-out forwards;
+}
+
+.battle-scene__effect--cast.battle-scene__effect--rush {
+  width: 200px;
+  height: 76px;
+}
+
+.battle-scene__effect--cast.battle-scene__effect--rush::before {
+  inset: 12px 8px 12px 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0 14px,
+      rgba(255, 255, 255, 0.88) 14px 22px,
+      rgba(255, 255, 255, 0) 22px 32px
+    );
+  filter: drop-shadow(0 0 12px var(--attack-glow));
+  transform: skewX(-18deg);
+  animation: effectCastRush 1.22s ease-out forwards;
+}
+
+.battle-scene__effect--cast.battle-scene__effect--rush::after {
+  right: 0;
+  top: 16px;
+  width: 58px;
+  height: 42px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--attack-core) 34%, rgba(255, 255, 255, 0.98));
+  clip-path: polygon(0 50%, 46% 8%, 100% 50%, 46% 92%);
+  animation: effectCastRushHead 1.22s ease-out forwards;
+}
+
+.battle-scene__effect--cast.battle-scene__effect--tail {
+  width: 230px;
+  height: 120px;
+}
+
+.battle-scene__effect--cast.battle-scene__effect--tail::before {
+  left: 16px;
+  top: 24px;
+  width: 190px;
+  height: 66px;
+  border-radius: 50%;
+  border-top: 10px solid var(--attack-trace);
+  border-right: 8px solid var(--attack-core);
+  filter: drop-shadow(0 0 14px var(--attack-glow));
+  transform: rotate(-18deg);
+  animation: effectCastTailArc 1.48s ease-out forwards;
+}
+
+.battle-scene__effect--cast.battle-scene__effect--tail::after {
+  right: 10px;
+  top: 28px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.96), var(--attack-core) 44%, transparent 72%);
+  animation: effectCastTailSpark 1.34s ease-out forwards;
+}
+
+.battle-scene__effect--impact::before {
+  inset: 20%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.98) 0%, var(--attack-trace) 22%, var(--attack-core) 50%, rgba(255, 255, 255, 0.08) 72%, transparent 74%);
+  filter: drop-shadow(0 0 16px var(--attack-glow));
+  animation: effectImpactBurst 0.48s ease-out forwards;
+}
+
+.battle-scene__effect--impact::after {
+  inset: 10%;
+  border-radius: 50%;
+  border: 2px solid var(--attack-glow);
+  animation: effectImpactRing 0.58s ease-out forwards;
+}
+
+.battle-scene__effect--impact.battle-scene__effect--slash::before,
+.battle-scene__effect--impact.battle-scene__effect--rush::before,
+.battle-scene__effect--impact.battle-scene__effect--tail::before {
+  inset: 16%;
+  border-radius: 0;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0) 38%, var(--attack-trace) 40%, var(--attack-core) 50%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0) 44%, rgba(255, 255, 255, 0.92) 46%, rgba(255, 255, 255, 0) 48%);
+  filter: drop-shadow(0 0 12px var(--attack-glow));
+  animation: effectImpactSlash 0.48s ease-out forwards;
+}
+
+.battle-scene__effect--impact.battle-scene__effect--bolt::after {
+  inset: 18%;
+  border: none;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--attack-core) 34%, rgba(255, 255, 255, 0) 100%);
+  clip-path: polygon(50% 0, 62% 28%, 100% 34%, 70% 52%, 82% 100%, 50% 68%, 18% 100%, 30% 52%, 0 34%, 38% 28%);
+  animation: effectImpactShock 0.52s ease-out forwards;
+}
+
+.battle-scene__effect--impact.battle-scene__effect--wave::after {
+  inset: 16%;
+  border: 3px solid rgba(255, 255, 255, 0.62);
+  animation: effectImpactRipple 0.58s ease-out forwards;
+}
+
+.battle-scene__effect--impact.battle-scene__effect--leaf::after {
+  inset: 14%;
+  border: none;
+  background:
+    radial-gradient(circle at 18% 56%, var(--attack-core) 0 12%, rgba(255, 255, 255, 0) 13%),
+    radial-gradient(circle at 52% 22%, rgba(255, 255, 255, 0.94) 0 11%, rgba(255, 255, 255, 0) 12%),
+    radial-gradient(circle at 76% 62%, rgba(197, 255, 173, 0.98) 0 10%, rgba(255, 255, 255, 0) 11%);
+  animation: effectImpactLeaf 0.56s ease-out forwards;
+}
+
+.battle-scene__effect--impact.battle-scene__effect--burst::after {
+  inset: 4%;
+  border: 3px solid rgba(255, 255, 255, 0.42);
+  animation: effectImpactBurstRing 0.58s ease-out forwards;
+}
+
+.battle-scene__effect--fire {
+  --attack-core: #ff955f;
+  --attack-trace: rgba(255, 231, 146, 0.98);
+  --attack-glow: rgba(255, 149, 95, 0.44);
+}
+
+.battle-scene__effect--water {
+  --attack-core: #58c9ff;
+  --attack-trace: rgba(196, 245, 255, 0.98);
+  --attack-glow: rgba(88, 201, 255, 0.4);
+}
+
+.battle-scene__effect--grass,
+.battle-scene__effect--bug {
+  --attack-core: #7bed8b;
+  --attack-trace: rgba(221, 255, 176, 0.98);
+  --attack-glow: rgba(123, 237, 139, 0.4);
+}
+
+.battle-scene__effect--electric {
+  --attack-core: #ffe162;
+  --attack-trace: rgba(255, 249, 203, 0.98);
+  --attack-glow: rgba(255, 225, 98, 0.44);
+}
+
+.battle-scene__effect--psychic,
+.battle-scene__effect--fairy {
+  --attack-core: #fa8cec;
+  --attack-trace: rgba(255, 217, 249, 0.98);
+  --attack-glow: rgba(250, 140, 236, 0.42);
+}
+
+.battle-scene__effect--ice,
+.battle-scene__effect--flying {
+  --attack-core: #a4ecff;
+  --attack-trace: rgba(233, 251, 255, 0.98);
+  --attack-glow: rgba(164, 236, 255, 0.42);
+}
+
+.battle-scene__effect--poison,
+.battle-scene__effect--ghost,
+.battle-scene__effect--dark {
+  --attack-core: #b077ff;
+  --attack-trace: rgba(228, 203, 255, 0.98);
+  --attack-glow: rgba(176, 119, 255, 0.4);
+}
+
+.battle-scene__effect--ground,
+.battle-scene__effect--rock,
+.battle-scene__effect--fighting,
+.battle-scene__effect--steel {
+  --attack-core: #d0aa7b;
+  --attack-trace: rgba(244, 225, 194, 0.98);
+  --attack-glow: rgba(208, 170, 123, 0.38);
+}
+
+.battle-scene__effect--dragon {
+  --attack-core: #7a82ff;
+  --attack-trace: rgba(204, 209, 255, 0.98);
+  --attack-glow: rgba(122, 130, 255, 0.4);
+}
+
+.battle-scene__effect--normal {
+  --attack-core: #e8f0ff;
+  --attack-trace: rgba(255, 255, 255, 0.98);
+  --attack-glow: rgba(232, 240, 255, 0.34);
+}
+
+.battle-scene__effect--spawn {
+  right: 86px;
+  top: 152px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.55);
+  animation: effectSpawn 0.9s ease-out forwards;
+}
+
+.battle-scene__effect--evolve {
+  left: 42px;
+  bottom: 74px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(216, 255, 114, 0.36), rgba(122, 196, 255, 0.18) 48%, transparent 74%);
+  animation: effectEvolve 1.5s ease-in-out forwards;
+}
+
+.battle-cinematic {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.battle-cinematic--capture {
+  display: grid;
+  place-items: center;
+}
+
+.capture-ball {
+  position: absolute;
+  top: 176px;
+  right: 118px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background:
+    linear-gradient(180deg, #ff788a 0%, #ff5f74 47%, #f3f6fb 48%, #ffffff 100%);
+  border: 3px solid #13213f;
+  box-shadow:
+    0 12px 16px rgba(0, 0, 0, 0.26),
+    0 0 0 6px rgba(255, 255, 255, 0.06);
+}
+
+.capture-ball__top,
+.capture-ball__center,
+.capture-ball__button {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.capture-ball__top {
+  top: 23px;
+  width: 100%;
+  height: 4px;
+  background: #13213f;
+}
+
+.capture-ball__center {
+  top: 18px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #13213f;
+}
+
+.capture-ball__button {
+  top: 21px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f7fbff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.65);
+}
+
+.capture-ball--throw {
+  animation: captureThrow 0.36s cubic-bezier(0.15, 0.88, 0.3, 1) forwards;
+}
+
+.capture-ball--shake-1,
+.capture-ball--shake-2,
+.capture-ball--shake-3 {
+  transform-origin: center center;
+}
+
+.capture-ball--shake-1 {
+  animation: captureShakeLeft 0.26s ease-in-out infinite;
+}
+
+.capture-ball--shake-2 {
+  animation: captureShakeRight 0.26s ease-in-out infinite;
+}
+
+.capture-ball--shake-3 {
+  animation: captureShakeLeft 0.22s ease-in-out infinite;
+}
+
+.capture-ball--success {
+  animation: captureSeal 0.42s ease-out forwards;
+}
+
+.capture-ball--success .capture-ball__button {
+  animation: captureButtonGlow 0.42s ease-out infinite alternate;
+}
+
+.capture-ball--fail {
+  animation: captureBreakout 0.36s ease-out forwards;
+}
+
+.battle-cinematic--evolution {
+  background:
+    radial-gradient(circle at 28% 72%, rgba(216, 255, 114, 0.14), transparent 24%),
+    radial-gradient(circle at 30% 70%, rgba(122, 196, 255, 0.12), transparent 30%);
+}
+
+.evolution-ring,
+.evolution-beam {
+  position: absolute;
+  left: 148px;
+  bottom: 86px;
+  pointer-events: none;
+}
+
+.evolution-ring {
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.58);
+}
+
+.evolution-ring--outer {
+  width: 170px;
+  height: 170px;
+  animation: evolveRingOuter 1.4s ease-in-out infinite;
+}
+
+.evolution-ring--inner {
+  width: 110px;
+  height: 110px;
+  left: 178px;
+  bottom: 116px;
+  border-color: rgba(216, 255, 114, 0.75);
+  animation: evolveRingInner 1s ease-in-out infinite;
+}
+
+.evolution-beam {
+  width: 24px;
+  height: 244px;
+  bottom: 26px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(216, 255, 114, 0.92), rgba(122, 196, 255, 0.3), rgba(255, 255, 255, 0));
+  filter: blur(2px);
+  animation: evolveBeam 0.9s ease-in-out infinite alternate;
+}
+
+.evolution-beam--left {
+  left: 188px;
+}
+
+.evolution-beam--center {
+  left: 222px;
+  width: 34px;
+  animation-delay: 0.12s;
+}
+
+.evolution-beam--right {
+  left: 268px;
+  animation-delay: 0.24s;
+}
+
+.battle-log {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.battle-log__entry,
+.battle-log__empty {
+  border-radius: 18px;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.battle-log__entry--player {
+  border-color: rgba(141, 198, 63, 0.26);
+}
+
+.battle-log__entry--enemy {
+  border-color: rgba(255, 202, 84, 0.24);
+}
+
+.battle-log__entry--system {
+  border-color: rgba(157, 190, 255, 0.2);
+}
+
+@keyframes allyFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg) scale(1);
+  }
+
+  50% {
+    transform: translateY(-9px) rotate(1.25deg) scale(1.02);
+  }
+}
+
+@keyframes wildFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(1deg) scale(1);
+  }
+
+  50% {
+    transform: translateY(-11px) rotate(-1.4deg) scale(1.03);
+  }
+}
+
+@keyframes auraPulse {
+  0%,
+  100% {
+    transform: scaleX(0.86);
+    opacity: 0.24;
+  }
+
+  50% {
+    transform: scaleX(1.08);
+    opacity: 0.5;
+  }
+}
+
+@keyframes trainBounce {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+
+  30% {
+    transform: translateY(-14px) scale(1.04);
+  }
+
+  65% {
+    transform: translateY(2px) scale(0.98);
+  }
+
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes feedSway {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+
+  25% {
+    transform: translateY(-4px) rotate(-3deg) scale(1.03);
+  }
+
+  75% {
+    transform: translateY(-6px) rotate(3deg) scale(1.02);
+  }
+}
+
+@keyframes allyAttack {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+
+  45% {
+    transform: translate3d(20px, -8px, 0) rotate(4deg) scale(1.06);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes wildAttack {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+
+  45% {
+    transform: translate3d(-20px, -8px, 0) rotate(-4deg) scale(1.06);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes impactShake {
+  0% {
+    transform: translateX(0) scale(1);
+  }
+
+  25% {
+    transform: translateX(-7px) scale(0.99);
+  }
+
+  50% {
+    transform: translateX(7px) scale(1.01);
+  }
+
+  75% {
+    transform: translateX(-4px) scale(0.995);
+  }
+
+  100% {
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes encounterRise {
+  0% {
+    opacity: 0.1;
+    transform: translateY(18px) scale(0.9);
+    filter: blur(4px);
+  }
+
+  65% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.06);
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes evolvePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+
+  20% {
+    transform: scale(0.95);
+    filter: brightness(1.2);
+  }
+
+  50% {
+    transform: scale(1.12);
+    filter: brightness(1.55);
+  }
+
+  80% {
+    transform: scale(0.98);
+    filter: brightness(1.12);
+  }
+}
+
+@keyframes evolveAura {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.32;
+  }
+
+  50% {
+    transform: scale(1.5);
+    opacity: 0.88;
+  }
+}
+
+@keyframes grassSway {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes battleIdleAlly {
+  0%,
+  100% {
+    transform: translateY(0) scale(1.08);
+  }
+
+  50% {
+    transform: translateY(-5px) scale(1.1);
+  }
+}
+
+@keyframes battleIdleEnemy {
+  0%,
+  100% {
+    transform: translateY(0) scale(1.02);
+  }
+
+  50% {
+    transform: translateY(-6px) scale(1.05);
+  }
+}
+
+@keyframes battleAttackAlly {
+  0% {
+    transform: translateX(0) translateY(0) scale(1.08);
+  }
+
+  45% {
+    transform: translateX(38px) translateY(-10px) scale(1.12);
+  }
+
+  100% {
+    transform: translateX(0) translateY(0) scale(1.08);
+  }
+}
+
+@keyframes battleAttackEnemy {
+  0% {
+    transform: translateX(0) translateY(0) scale(1.02);
+  }
+
+  45% {
+    transform: translateX(-36px) translateY(-8px) scale(1.08);
+  }
+
+  100% {
+    transform: translateX(0) translateY(0) scale(1.02);
+  }
+}
+
+@keyframes battleHit {
+  0% {
+    transform: translateX(0) scale(1.03);
+    filter: brightness(1.15) drop-shadow(0 12px 16px rgba(0, 0, 0, 0.32));
+  }
+
+  30% {
+    transform: translateX(-8px) scale(0.98);
+  }
+
+  60% {
+    transform: translateX(8px) scale(1.01);
+  }
+
+  100% {
+    transform: translateX(0) scale(1.03);
+    filter: brightness(1) drop-shadow(0 12px 16px rgba(0, 0, 0, 0.32));
+  }
+}
+
+@keyframes battleSpawn {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+    filter: brightness(1.8) drop-shadow(0 0 18px rgba(255, 255, 255, 0.6));
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1.02);
+    filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.32));
+  }
+}
+
+@keyframes battleTrain {
+  0%,
+  100% {
+    transform: translateY(0) scale(1.08);
+  }
+
+  25% {
+    transform: translateY(-12px) scale(1.11);
+  }
+
+  60% {
+    transform: translateY(4px) scale(1.05);
+  }
+}
+
+@keyframes battleFeed {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1.08);
+  }
+
+  35% {
+    transform: translateY(-5px) rotate(-5deg) scale(1.11);
+  }
+
+  70% {
+    transform: translateY(-7px) rotate(4deg) scale(1.09);
+  }
+}
+
+@keyframes battleEvolve {
+  0%,
+  100% {
+    transform: scale(1.08);
+    filter: brightness(1) drop-shadow(0 12px 16px rgba(0, 0, 0, 0.32));
+  }
+
+  20% {
+    transform: scale(0.96);
+    filter: brightness(1.25) drop-shadow(0 0 12px rgba(216, 255, 114, 0.5));
+  }
+
+  50% {
+    transform: scale(1.18);
+    filter: brightness(1.7) drop-shadow(0 0 24px rgba(122, 196, 255, 0.55));
+  }
+
+  80% {
+    transform: scale(1.02);
+    filter: brightness(1.15) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.32));
+  }
+}
+
+@keyframes effectCastSlash {
+  from {
+    opacity: 0;
+    transform: translate3d(-20px, 14px, 0) rotate(-18deg) scaleX(0.4);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(86px, -18px, 0) rotate(-18deg) scaleX(1.14);
+  }
+}
+
+@keyframes effectCastSlashEcho {
+  from {
+    opacity: 0;
+    transform: translate3d(-10px, 8px, 0) rotate(-8deg) scaleX(0.28);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(72px, -8px, 0) rotate(-8deg) scaleX(1.02);
+  }
+}
+
+@keyframes effectCastBeam {
+  from {
+    opacity: 0;
+    transform: translate3d(-28px, 0, 0) scaleX(0.24);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(82px, 0, 0) scaleX(1.08);
+  }
+}
+
+@keyframes effectCastBeamPulse {
+  from {
+    opacity: 0;
+    transform: scale(0.38);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.38);
+  }
+}
+
+@keyframes effectCastBolt {
+  from {
+    opacity: 0;
+    transform: translate3d(-18px, 18px, 0) scale(0.56) rotate(-8deg);
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(88px, -12px, 0) scale(1.04) rotate(4deg);
+  }
+}
+
+@keyframes effectCastSpark {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes effectCastWave {
+  from {
+    opacity: 0;
+    transform: translate3d(-26px, 10px, 0) rotate(8deg) scaleX(0.3);
+  }
+
+  26% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(78px, -10px, 0) rotate(8deg) scaleX(1.08);
+  }
+}
+
+@keyframes effectCastDroplets {
+  from {
+    opacity: 0;
+    transform: translate3d(-10px, 0, 0) scale(0.4);
+  }
+
+  40% {
+    opacity: 0.92;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(62px, -10px, 0) scale(1.18);
+  }
+}
+
+@keyframes effectCastLeaf {
+  from {
+    opacity: 0;
+    transform: translate3d(-24px, 12px, 0) rotate(-14deg) scale(0.56);
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(72px, -8px, 0) rotate(6deg) scale(1.08);
+  }
+}
+
+@keyframes effectCastLeafTrail {
+  from {
+    opacity: 0;
+    transform: translate3d(-18px, 8px, 0) rotate(-14deg) scaleX(0.4);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(66px, -10px, 0) rotate(-14deg) scaleX(1.04);
+  }
+}
+
+@keyframes effectCastBurst {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.28);
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(92px, -12px, 0) scale(1.08);
+  }
+}
+
+@keyframes effectCastBurstRing {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.38);
+  }
+
+  45% {
+    opacity: 0.86;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(84px, -10px, 0) scale(1.28);
+  }
+}
+
+@keyframes effectCastRush {
+  from {
+    opacity: 0;
+    transform: translate3d(-10px, 0, 0) skewX(-18deg) scaleX(0.4);
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(88px, 0, 0) skewX(-18deg) scaleX(1.08);
+  }
+}
+
+@keyframes effectCastRushHead {
+  from {
+    opacity: 0;
+    transform: translate3d(-14px, 0, 0) scale(0.5);
+  }
+
+  32% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(82px, 0, 0) scale(1.1);
+  }
+}
+
+@keyframes effectCastTailArc {
+  from {
+    opacity: 0;
+    transform: translate3d(-20px, 12px, 0) rotate(-34deg) scale(0.74);
+  }
+
+  42% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(72px, -12px, 0) rotate(24deg) scale(1.08);
+  }
+}
+
+@keyframes effectCastTailSpark {
+  from {
+    opacity: 0;
+    transform: scale(0.32);
+  }
+
+  48% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes effectImpactBurst {
+  from {
+    opacity: 0.95;
+    transform: scale(0.24);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.42);
+  }
+}
+
+@keyframes effectImpactRing {
+  from {
+    opacity: 0.88;
+    transform: scale(0.42);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.28);
+  }
+}
+
+@keyframes effectImpactSlash {
+  from {
+    opacity: 0.96;
+    transform: scale(0.4) rotate(-8deg);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.22) rotate(8deg);
+  }
+}
+
+@keyframes effectImpactShock {
+  from {
+    opacity: 0.94;
+    transform: scale(0.34) rotate(0deg);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.24) rotate(20deg);
+  }
+}
+
+@keyframes effectImpactRipple {
+  from {
+    opacity: 0.84;
+    transform: scale(0.42);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.36);
+  }
+}
+
+@keyframes effectImpactLeaf {
+  from {
+    opacity: 0.92;
+    transform: scale(0.48) rotate(-12deg);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.18) rotate(14deg);
+  }
+}
+
+@keyframes effectImpactBurstRing {
+  from {
+    opacity: 0.9;
+    transform: scale(0.4);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes effectSpawn {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.25);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes effectEvolve {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  30% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.36);
+  }
+}
+
+@keyframes cameraPunchIn {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+
+  45% {
+    transform: scale(1.03) translate3d(-8px, 0, 0);
+  }
+
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cameraRecoil {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+
+  45% {
+    transform: scale(1.02) translate3d(8px, 0, 0);
+  }
+
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cameraImpact {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  25% {
+    transform: translate3d(-7px, 0, 0);
+  }
+
+  60% {
+    transform: translate3d(6px, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes driftParticle {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.7);
+  }
+
+  18% {
+    opacity: 0.72;
+  }
+
+  82% {
+    opacity: 0.42;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -26px, 0) scale(1.12);
+  }
+}
+
+@keyframes auroraFlow {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.98) rotate(-4deg);
+    opacity: 0.3;
+  }
+
+  50% {
+    transform: translate3d(12px, -8px, 0) scale(1.04) rotate(1deg);
+    opacity: 0.46;
+  }
+
+  100% {
+    transform: translate3d(-10px, 10px, 0) scale(1.02) rotate(5deg);
+    opacity: 0.36;
+  }
+}
+
+@keyframes mistFlowFar {
+  from {
+    transform: translate3d(0, 0, 0) scaleX(1);
+    opacity: 0.42;
+  }
+
+  to {
+    transform: translate3d(18px, -6px, 0) scaleX(1.06);
+    opacity: 0.62;
+  }
+}
+
+@keyframes mistFlowNear {
+  from {
+    transform: translate3d(0, 0, 0) scaleX(1);
+    opacity: 0.34;
+  }
+
+  to {
+    transform: translate3d(-22px, 6px, 0) scaleX(1.08);
+    opacity: 0.54;
+  }
+}
+
+@keyframes faintOverlay {
+  0% {
+    opacity: 0;
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.18;
+  }
+}
+
+@keyframes modernIdleAlly {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1.2deg) scale(1);
+  }
+
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(1deg) scale(1.02);
+  }
+}
+
+@keyframes modernIdleEnemy {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(1deg) scale(1);
+  }
+
+  50% {
+    transform: translate3d(0, -12px, 0) rotate(-1.1deg) scale(1.025);
+  }
+}
+
+@keyframes posePokemonBreath {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(0, -4px, 0) scale(1.015);
+  }
+}
+
+@keyframes posePokemonElectricPulse {
+  0%,
+  100% {
+    filter: brightness(1) saturate(1.08);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    filter: brightness(1.18) saturate(1.22);
+    transform: translate3d(0, -2px, 0) scale(1.025);
+  }
+}
+
+@keyframes posePokemonDashStretch {
+  0%,
+  100% {
+    transform: scaleX(1) scaleY(1);
+  }
+
+  50% {
+    transform: scaleX(1.045) scaleY(0.975);
+  }
+}
+
+@keyframes posePokemonTailSnap {
+  0%,
+  100% {
+    filter: brightness(1.02) saturate(0.96);
+    transform: rotate(0deg) scale(1);
+  }
+
+  50% {
+    filter: brightness(1.18) saturate(0.88);
+    transform: rotate(1.8deg) scale(1.02);
+  }
+}
+
+@keyframes modernAttackAlly {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+
+  45% {
+    transform: translate3d(28px, -12px, 0) rotate(4deg) scale(1.05);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes modernAttackEnemy {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+
+  45% {
+    transform: translate3d(-28px, -12px, 0) rotate(-4deg) scale(1.05);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes fighterAdvanceSlash {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  18% {
+    transform: translate3d(calc(var(--fighter-dir) * -16px), 10px, 0) scale(0.98);
+  }
+
+  42% {
+    transform: translate3d(calc(var(--fighter-dir) * 42px), -26px, 0) scale(1.06);
+  }
+
+  62% {
+    transform: translate3d(calc(var(--fighter-dir) * 110px), -18px, 0) scale(1.12);
+  }
+
+  78% {
+    transform: translate3d(calc(var(--fighter-dir) * 52px), -8px, 0) scale(1.04);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes fighterAdvanceRush {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  16% {
+    transform: translate3d(calc(var(--fighter-dir) * -24px), 12px, 0) scale(0.96);
+  }
+
+  34% {
+    transform: translate3d(calc(var(--fighter-dir) * 18px), -12px, 0) scale(1.05);
+  }
+
+  56% {
+    transform: translate3d(calc(var(--fighter-dir) * 148px), -30px, 0) scale(1.14);
+  }
+
+  74% {
+    transform: translate3d(calc(var(--fighter-dir) * 70px), -8px, 0) scale(1.04);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes fighterAdvanceTail {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  22% {
+    transform: translate3d(calc(var(--fighter-dir) * -24px), 12px, 0) rotate(calc(var(--fighter-dir) * -3deg));
+  }
+
+  48% {
+    transform: translate3d(calc(var(--fighter-dir) * 40px), -24px, 0) rotate(calc(var(--fighter-dir) * 7deg));
+  }
+
+  68% {
+    transform: translate3d(calc(var(--fighter-dir) * 94px), -18px, 0) rotate(calc(var(--fighter-dir) * -10deg));
+  }
+
+  84% {
+    transform: translate3d(calc(var(--fighter-dir) * 30px), -6px, 0) rotate(calc(var(--fighter-dir) * 3deg));
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes fighterAdvanceBeam {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  22% {
+    transform: translate3d(calc(var(--fighter-dir) * -24px), 14px, 0) scale(0.96);
+  }
+
+  44% {
+    transform: translate3d(calc(var(--fighter-dir) * -6px), -10px, 0) scale(1.08);
+  }
+
+  66% {
+    transform: translate3d(calc(var(--fighter-dir) * 58px), -18px, 0) scale(1.12);
+  }
+
+  84% {
+    transform: translate3d(calc(var(--fighter-dir) * 18px), -4px, 0) scale(1.03);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes fighterAdvanceBolt {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  20% {
+    transform: translate3d(calc(var(--fighter-dir) * -10px), 8px, 0) scale(0.98);
+  }
+
+  44% {
+    transform: translate3d(calc(var(--fighter-dir) * 26px), -58px, 0) scale(1.12);
+  }
+
+  64% {
+    transform: translate3d(calc(var(--fighter-dir) * 70px), -12px, 0) scale(1.08);
+  }
+
+  80% {
+    transform: translate3d(calc(var(--fighter-dir) * 28px), -22px, 0) scale(1.02);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes fighterAdvanceWave {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  20% {
+    transform: translate3d(calc(var(--fighter-dir) * -18px), 12px, 0) rotate(calc(var(--fighter-dir) * -4deg));
+  }
+
+  48% {
+    transform: translate3d(calc(var(--fighter-dir) * 48px), -26px, 0) rotate(calc(var(--fighter-dir) * 8deg));
+  }
+
+  72% {
+    transform: translate3d(calc(var(--fighter-dir) * 72px), -10px, 0) rotate(calc(var(--fighter-dir) * -3deg));
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes fighterAdvanceLeaf {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  22% {
+    transform: translate3d(calc(var(--fighter-dir) * -12px), 8px, 0) rotate(calc(var(--fighter-dir) * -8deg));
+  }
+
+  48% {
+    transform: translate3d(calc(var(--fighter-dir) * 54px), -34px, 0) rotate(calc(var(--fighter-dir) * 12deg));
+  }
+
+  70% {
+    transform: translate3d(calc(var(--fighter-dir) * 70px), -12px, 0) rotate(calc(var(--fighter-dir) * -6deg));
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes fighterAdvanceBurst {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  20% {
+    transform: translate3d(calc(var(--fighter-dir) * -14px), 10px, 0) scale(0.97);
+  }
+
+  44% {
+    transform: translate3d(calc(var(--fighter-dir) * 6px), -48px, 0) scale(1.14);
+  }
+
+  66% {
+    transform: translate3d(calc(var(--fighter-dir) * 54px), -18px, 0) scale(1.08);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes modernAttackSlash {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+
+  14% {
+    transform: translate3d(calc(var(--attack-dir) * -16px), 10px, 0)
+      rotate(calc(var(--attack-tilt) * -6deg)) scale(0.97);
+  }
+
+  34% {
+    transform: translate3d(calc(var(--attack-dir) * 18px), -18px, 0)
+      rotate(calc(var(--attack-tilt) * 4deg)) scale(1.05);
+  }
+
+  54% {
+    transform: translate3d(calc(var(--attack-dir) * 86px), -26px, 0)
+      rotate(calc(var(--attack-tilt) * 12deg)) scale(1.12);
+  }
+
+  68% {
+    transform: translate3d(calc(var(--attack-dir) * 112px), -8px, 0)
+      rotate(calc(var(--attack-tilt) * -7deg)) scale(1.08);
+  }
+
+  84% {
+    transform: translate3d(calc(var(--attack-dir) * 38px), -6px, 0)
+      rotate(calc(var(--attack-tilt) * 3deg)) scale(1.02);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes modernAttackRush {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+
+  12% {
+    transform: translate3d(calc(var(--attack-dir) * -28px), 14px, 0)
+      rotate(calc(var(--attack-tilt) * -7deg)) scale(0.94);
+  }
+
+  28% {
+    transform: translate3d(calc(var(--attack-dir) * -12px), -4px, 0)
+      rotate(calc(var(--attack-tilt) * 2deg)) scale(1.02);
+  }
+
+  48% {
+    transform: translate3d(calc(var(--attack-dir) * 118px), -24px, 0)
+      rotate(calc(var(--attack-tilt) * 12deg)) scale(1.16);
+  }
+
+  62% {
+    transform: translate3d(calc(var(--attack-dir) * 152px), -10px, 0)
+      rotate(calc(var(--attack-tilt) * -4deg)) scale(1.1);
+  }
+
+  80% {
+    transform: translate3d(calc(var(--attack-dir) * 46px), -6px, 0)
+      rotate(calc(var(--attack-tilt) * 3deg)) scale(1.03);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes modernAttackTail {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+
+  14% {
+    transform: translate3d(calc(var(--attack-dir) * 10px), 4px, 0)
+      rotate(calc(var(--attack-tilt) * 5deg)) scale(1);
+  }
+
+  32% {
+    transform: translate3d(calc(var(--attack-dir) * -28px), 14px, 0)
+      rotate(calc(var(--attack-tilt) * -16deg)) scale(0.96);
+  }
+
+  52% {
+    transform: translate3d(calc(var(--attack-dir) * 34px), -22px, 0)
+      rotate(calc(var(--attack-tilt) * 18deg)) scale(1.1);
+  }
+
+  68% {
+    transform: translate3d(calc(var(--attack-dir) * 92px), -16px, 0)
+      rotate(calc(var(--attack-tilt) * -14deg)) scale(1.12);
+  }
+
+  84% {
+    transform: translate3d(calc(var(--attack-dir) * 22px), -6px, 0)
+      rotate(calc(var(--attack-tilt) * 5deg)) scale(1.03);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes modernAttackBeam {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+
+  16% {
+    transform: translate3d(calc(var(--attack-dir) * -22px), 14px, 0)
+      rotate(calc(var(--attack-tilt) * -6deg)) scale(0.96);
+  }
+
+  34% {
+    transform: translate3d(calc(var(--attack-dir) * -8px), -12px, 0)
+      rotate(calc(var(--attack-tilt) * -2deg)) scale(1.06);
+  }
+
+  52% {
+    transform: translate3d(calc(var(--attack-dir) * 18px), -28px, 0)
+      rotate(calc(var(--attack-tilt) * 3deg)) scale(1.13);
+  }
+
+  70% {
+    transform: translate3d(calc(var(--attack-dir) * 68px), -18px, 0)
+      rotate(calc(var(--attack-tilt) * 8deg)) scale(1.1);
+  }
+
+  86% {
+    transform: translate3d(calc(var(--attack-dir) * 20px), -4px, 0)
+      rotate(calc(var(--attack-tilt) * 2deg)) scale(1.03);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes modernAttackBolt {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+
+  12% {
+    transform: translate3d(calc(var(--attack-dir) * -10px), 6px, 0)
+      rotate(calc(var(--attack-tilt) * -5deg)) scale(0.98);
+  }
+
+  28% {
+    transform: translate3d(calc(var(--attack-dir) * 4px), -28px, 0)
+      rotate(calc(var(--attack-tilt) * 2deg)) scale(1.08);
+  }
+
+  46% {
+    transform: translate3d(calc(var(--attack-dir) * 34px), -62px, 0)
+      rotate(calc(var(--attack-tilt) * 8deg)) scale(1.16);
+  }
+
+  62% {
+    transform: translate3d(calc(var(--attack-dir) * 78px), -12px, 0)
+      rotate(calc(var(--attack-tilt) * -7deg)) scale(1.1);
+  }
+
+  78% {
+    transform: translate3d(calc(var(--attack-dir) * 22px), -24px, 0)
+      rotate(calc(var(--attack-tilt) * 3deg)) scale(1.04);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes modernAttackWave {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+
+  14% {
+    transform: translate3d(calc(var(--attack-dir) * -18px), 12px, 0)
+      rotate(calc(var(--attack-tilt) * -8deg)) scale(0.97);
+  }
+
+  34% {
+    transform: translate3d(calc(var(--attack-dir) * 10px), -20px, 0)
+      rotate(calc(var(--attack-tilt) * 6deg)) scale(1.06);
+  }
+
+  56% {
+    transform: translate3d(calc(var(--attack-dir) * 56px), -26px, 0)
+      rotate(calc(var(--attack-tilt) * 12deg)) scale(1.1);
+  }
+
+  72% {
+    transform: translate3d(calc(var(--attack-dir) * 76px), -8px, 0)
+      rotate(calc(var(--attack-tilt) * -5deg)) scale(1.07);
+  }
+
+  86% {
+    transform: translate3d(calc(var(--attack-dir) * 24px), -6px, 0)
+      rotate(calc(var(--attack-tilt) * 2deg)) scale(1.02);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes modernAttackLeaf {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+
+  14% {
+    transform: translate3d(calc(var(--attack-dir) * -12px), 8px, 0)
+      rotate(calc(var(--attack-tilt) * -10deg)) scale(0.98);
+  }
+
+  34% {
+    transform: translate3d(calc(var(--attack-dir) * 18px), -26px, 0)
+      rotate(calc(var(--attack-tilt) * 10deg)) scale(1.07);
+  }
+
+  54% {
+    transform: translate3d(calc(var(--attack-dir) * 62px), -36px, 0)
+      rotate(calc(var(--attack-tilt) * 18deg)) scale(1.1);
+  }
+
+  70% {
+    transform: translate3d(calc(var(--attack-dir) * 82px), -12px, 0)
+      rotate(calc(var(--attack-tilt) * -9deg)) scale(1.06);
+  }
+
+  84% {
+    transform: translate3d(calc(var(--attack-dir) * 24px), -6px, 0)
+      rotate(calc(var(--attack-tilt) * 4deg)) scale(1.02);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes modernAttackBurst {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+
+  14% {
+    transform: translate3d(calc(var(--attack-dir) * -16px), 10px, 0)
+      rotate(calc(var(--attack-tilt) * -5deg)) scale(0.97);
+  }
+
+  34% {
+    transform: translate3d(calc(var(--attack-dir) * 0px), -38px, 0)
+      rotate(calc(var(--attack-tilt) * 3deg)) scale(1.14);
+  }
+
+  54% {
+    transform: translate3d(calc(var(--attack-dir) * 24px), -48px, 0)
+      rotate(calc(var(--attack-tilt) * -4deg)) scale(1.18);
+  }
+
+  70% {
+    transform: translate3d(calc(var(--attack-dir) * 62px), -16px, 0)
+      rotate(calc(var(--attack-tilt) * 10deg)) scale(1.09);
+  }
+
+  86% {
+    transform: translate3d(calc(var(--attack-dir) * 18px), -6px, 0)
+      rotate(calc(var(--attack-tilt) * 2deg)) scale(1.03);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes modernHit {
+  0% {
+    transform: translateX(0) scale(1);
+    filter: brightness(1);
+  }
+
+  25% {
+    transform: translateX(-10px) scale(0.98);
+    filter: brightness(1.18);
+  }
+
+  60% {
+    transform: translateX(7px) scale(1.02);
+  }
+
+  100% {
+    transform: translateX(0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes actorAttackGlowPulse {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.92);
+    filter: blur(18px);
+  }
+
+  42% {
+    opacity: 1;
+    transform: scale(1.12);
+    filter: blur(22px);
+  }
+
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+    filter: blur(18px);
+  }
+}
+
+@keyframes actorAttackRingPulse {
+  0% {
+    opacity: 0.58;
+    transform: scale(0.94);
+  }
+
+  45% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+}
+
+@keyframes rigPikachuTailIdle {
+  0%,
+  100% {
+    transform: rotate(16deg);
+  }
+
+  50% {
+    transform: rotate(23deg) translateY(-2px);
+  }
+}
+
+@keyframes rigPikachuEarLeftIdle {
+  0%,
+  100% {
+    transform: rotate(-24deg);
+  }
+
+  50% {
+    transform: rotate(-18deg);
+  }
+}
+
+@keyframes rigPikachuEarRightIdle {
+  0%,
+  100% {
+    transform: rotate(26deg);
+  }
+
+  50% {
+    transform: rotate(20deg);
+  }
+}
+
+@keyframes rigPikachuTailBolt {
+  0% {
+    transform: rotate(16deg);
+  }
+
+  28% {
+    transform: rotate(-20deg) translateY(-8px);
+  }
+
+  52% {
+    transform: rotate(38deg) translateY(-14px);
+  }
+
+  76% {
+    transform: rotate(-8deg) translateY(-4px);
+  }
+
+  100% {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes rigPikachuEarJolt {
+  0% {
+    filter: brightness(1);
+  }
+
+  35% {
+    transform: rotate(0deg) translateY(-8px);
+    filter: brightness(1.18);
+  }
+
+  68% {
+    transform: rotate(8deg) translateY(-2px);
+  }
+
+  100% {
+    filter: brightness(1);
+  }
+}
+
+@keyframes rigPikachuArmsSpark {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  42% {
+    transform: rotate(-74deg) translateY(-8px);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes rigPikachuArmsDash {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  34% {
+    transform: rotate(70deg) translateY(4px);
+  }
+
+  62% {
+    transform: rotate(-46deg) translateY(-8px);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes rigPikachuLegsDash {
+  0% {
+    transform: rotate(0deg) translateY(0);
+  }
+
+  38% {
+    transform: rotate(-24deg) translateY(-8px);
+  }
+
+  64% {
+    transform: rotate(18deg) translateY(2px);
+  }
+
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+}
+
+@keyframes rigPikachuIronTail {
+  0% {
+    transform: rotate(18deg);
+  }
+
+  22% {
+    transform: rotate(-48deg) translateY(-4px);
+  }
+
+  58% {
+    transform: rotate(92deg) translate(10px, -20px);
+  }
+
+  80% {
+    transform: rotate(18deg) translateY(-6px);
+  }
+
+  100% {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes rigPikachuIronTailGlow {
+  0% {
+    filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.22));
+  }
+
+  42% {
+    background: linear-gradient(135deg, #ffffff 0%, #d9f0ff 44%, #93a7b7 100%);
+    filter:
+      drop-shadow(0 10px 12px rgba(0, 0, 0, 0.22))
+      drop-shadow(0 0 18px rgba(198, 226, 255, 0.72));
+  }
+
+  100% {
+    filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.22));
+  }
+}
+
+@keyframes rigPikachuTailBodyTwist {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  30% {
+    transform: rotate(-7deg) translateY(3px);
+  }
+
+  60% {
+    transform: rotate(9deg) translateY(-5px);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes rigPikachuArmsCharge {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  36% {
+    transform: rotate(-58deg) translateY(-6px);
+  }
+
+  64% {
+    transform: rotate(-30deg) translateY(-12px);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes rigPikachuArmsSweep {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  32% {
+    transform: rotate(54deg) translateY(2px);
+  }
+
+  58% {
+    transform: rotate(-64deg) translateY(-10px);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes texturePikachuTailIdle {
+  0%,
+  100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: rotate(4deg) translate3d(2px, -2px, 0);
+  }
+}
+
+@keyframes texturePikachuEarLeftIdle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(-3deg) translateY(-2px);
+  }
+}
+
+@keyframes texturePikachuEarRightIdle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(3deg) translateY(-2px);
+  }
+}
+
+@keyframes texturePikachuTailBolt {
+  0% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+
+  18% {
+    transform: rotate(-8deg) translate3d(-2px, 4px, 0);
+  }
+
+  38% {
+    transform: rotate(-22deg) translate3d(-8px, -12px, 0);
+    filter: brightness(1.1);
+  }
+
+  56% {
+    transform: rotate(24deg) translate3d(12px, -18px, 0);
+    filter: brightness(1.32) saturate(1.24);
+  }
+
+  72% {
+    transform: rotate(-10deg) translate3d(2px, -7px, 0);
+    filter: brightness(1.16) saturate(1.1);
+  }
+
+  100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+    filter: brightness(1);
+  }
+}
+
+@keyframes texturePikachuEarJolt {
+  0% {
+    transform: rotate(0deg) translateY(0);
+  }
+
+  24% {
+    transform: rotate(-4deg) translateY(2px);
+  }
+
+  44% {
+    transform: rotate(12deg) translateY(-12px);
+    filter: brightness(1.2);
+  }
+
+  62% {
+    transform: rotate(-8deg) translateY(-5px);
+  }
+
+  80% {
+    transform: rotate(5deg) translateY(-2px);
+  }
+
+  100% {
+    transform: rotate(0deg) translateY(0);
+    filter: brightness(1);
+  }
+}
+
+@keyframes texturePikachuArmChargeLeft {
+  0% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+
+  20% {
+    transform: rotate(8deg) translate3d(-2px, 4px, 0);
+  }
+
+  42% {
+    transform: rotate(-18deg) translate3d(1px, -11px, 0);
+  }
+
+  60% {
+    transform: rotate(-34deg) translate3d(4px, -15px, 0);
+    filter: brightness(1.12);
+  }
+
+  76% {
+    transform: rotate(-8deg) translate3d(1px, -6px, 0);
+  }
+
+  100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+    filter: brightness(1);
+  }
+}
+
+@keyframes texturePikachuArmChargeRight {
+  0% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+
+  20% {
+    transform: rotate(-8deg) translate3d(2px, 4px, 0);
+  }
+
+  42% {
+    transform: rotate(18deg) translate3d(-1px, -11px, 0);
+  }
+
+  60% {
+    transform: rotate(32deg) translate3d(-4px, -15px, 0);
+    filter: brightness(1.12);
+  }
+
+  76% {
+    transform: rotate(8deg) translate3d(-1px, -6px, 0);
+  }
+
+  100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+    filter: brightness(1);
+  }
+}
+
+@keyframes texturePikachuArmDashLeft {
+  0% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+
+  18% {
+    transform: rotate(12deg) translate3d(-4px, 7px, 0);
+  }
+
+  42% {
+    transform: rotate(-26deg) translate3d(6px, -12px, 0);
+  }
+
+  58% {
+    transform: rotate(-42deg) translate3d(12px, -18px, 0);
+  }
+
+  76% {
+    transform: rotate(8deg) translate3d(3px, -4px, 0);
+  }
+
+  100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes texturePikachuArmDashRight {
+  0% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+
+  18% {
+    transform: rotate(-12deg) translate3d(4px, 7px, 0);
+  }
+
+  42% {
+    transform: rotate(24deg) translate3d(-4px, -8px, 0);
+  }
+
+  58% {
+    transform: rotate(38deg) translate3d(-7px, -12px, 0);
+  }
+
+  76% {
+    transform: rotate(-6deg) translate3d(-2px, -2px, 0);
+  }
+
+  100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes texturePikachuLegDashLeft {
+  0% {
+    transform: rotate(0deg) translateY(0);
+  }
+
+  24% {
+    transform: rotate(8deg) translateY(4px);
+  }
+
+  52% {
+    transform: rotate(-14deg) translateY(-9px);
+  }
+
+  72% {
+    transform: rotate(8deg) translateY(2px);
+  }
+
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+}
+
+@keyframes texturePikachuLegDashRight {
+  0% {
+    transform: rotate(0deg) translateY(0);
+  }
+
+  24% {
+    transform: rotate(-8deg) translateY(3px);
+  }
+
+  52% {
+    transform: rotate(13deg) translateY(-7px);
+  }
+
+  72% {
+    transform: rotate(-6deg) translateY(2px);
+  }
+
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+}
+
+@keyframes texturePikachuArmSweepLeft {
+  0% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+
+  20% {
+    transform: rotate(18deg) translate3d(-3px, 4px, 0);
+  }
+
+  46% {
+    transform: rotate(-32deg) translate3d(8px, -12px, 0);
+  }
+
+  66% {
+    transform: rotate(-46deg) translate3d(12px, -18px, 0);
+  }
+
+  84% {
+    transform: rotate(8deg) translate3d(4px, -3px, 0);
+  }
+
+  100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes texturePikachuArmSweepRight {
+  0% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+
+  20% {
+    transform: rotate(-18deg) translate3d(3px, 4px, 0);
+  }
+
+  46% {
+    transform: rotate(30deg) translate3d(-8px, -10px, 0);
+  }
+
+  66% {
+    transform: rotate(42deg) translate3d(-10px, -14px, 0);
+  }
+
+  84% {
+    transform: rotate(-7deg) translate3d(-3px, -2px, 0);
+  }
+
+  100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes texturePikachuIronTail {
+  0% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+
+  16% {
+    transform: rotate(12deg) translate3d(5px, 4px, 0);
+  }
+
+  34% {
+    transform: rotate(-34deg) translate3d(-12px, -8px, 0);
+    filter: brightness(1.08) saturate(0.92);
+  }
+
+  54% {
+    transform: rotate(-46deg) translate3d(-18px, -16px, 0);
+    filter: brightness(1.32) saturate(0.78);
+  }
+
+  70% {
+    transform: rotate(44deg) translate3d(18px, -24px, 0);
+    filter: brightness(1.42) saturate(0.72);
+  }
+
+  84% {
+    transform: rotate(12deg) translate3d(4px, -8px, 0);
+    filter: brightness(1.12) saturate(0.9);
+  }
+
+  100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+    filter: brightness(1) saturate(1.08);
+  }
+}
+
+@keyframes texturePikachuIronTailGlow {
+  0% {
+    opacity: 0;
+  }
+
+  42% {
+    opacity: 0.95;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes texturePikachuTailBodyTwist {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  18% {
+    transform: rotate(3deg) translateY(2px);
+  }
+
+  36% {
+    transform: rotate(-7deg) translateY(4px);
+  }
+
+  58% {
+    transform: rotate(9deg) translateY(-7px);
+  }
+
+  78% {
+    transform: rotate(-3deg) translateY(-2px);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes actorSliceMeleeTop {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  24% {
+    transform: translate3d(0, 10px, 0) rotate(-4deg);
+  }
+
+  56% {
+    transform: translate3d(0, -14px, 0) rotate(8deg);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes actorSliceMeleeMid {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scaleY(1);
+  }
+
+  22% {
+    transform: translate3d(0, 10px, 0) rotate(-2deg) scaleY(0.96);
+  }
+
+  54% {
+    transform: translate3d(0, -8px, 0) rotate(6deg) scaleY(1.04);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scaleY(1);
+  }
+}
+
+@keyframes actorSliceMeleeBottom {
+  0% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+
+  20% {
+    transform: translate3d(0, 12px, 0) scaleY(0.92);
+  }
+
+  56% {
+    transform: translate3d(0, -4px, 0) scaleY(1.05);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+}
+
+@keyframes actorSliceCastTop {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+
+  26% {
+    transform: translate3d(0, 14px, 0) rotate(-5deg) scale(0.98);
+  }
+
+  46% {
+    transform: translate3d(0, -18px, 0) rotate(4deg) scale(1.08);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes actorSliceCastMid {
+  0% {
+    transform: translate3d(0, 0, 0) scaleY(1) rotate(0deg);
+  }
+
+  22% {
+    transform: translate3d(0, 12px, 0) scaleY(0.94) rotate(-2deg);
+  }
+
+  48% {
+    transform: translate3d(0, -10px, 0) scaleY(1.06) rotate(4deg);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) scaleY(1) rotate(0deg);
+  }
+}
+
+@keyframes actorSliceCastBottom {
+  0% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+
+  20% {
+    transform: translate3d(0, 18px, 0) scaleY(0.9);
+  }
+
+  42% {
+    transform: translate3d(0, -6px, 0) scaleY(1.08);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+}
+
+@keyframes actorSliceSweepTop {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  30% {
+    transform: translate3d(-6px, 8px, 0) rotate(-8deg);
+  }
+
+  56% {
+    transform: translate3d(8px, -12px, 0) rotate(7deg);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes actorSliceSweepMid {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+
+  28% {
+    transform: translate3d(-6px, 10px, 0) rotate(-4deg) scale(0.97);
+  }
+
+  54% {
+    transform: translate3d(10px, -8px, 0) rotate(6deg) scale(1.04);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes actorSliceSweepBottom {
+  0% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+
+  26% {
+    transform: translate3d(0, 10px, 0) scaleY(0.94);
+  }
+
+  52% {
+    transform: translate3d(0, -2px, 0) scaleY(1.04);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+}
+
+@keyframes actorAttackArtSnap {
+  0% {
+    filter:
+      drop-shadow(0 18px 24px rgba(0, 0, 0, 0.34))
+      saturate(1.06)
+      contrast(1.03);
+  }
+
+  42% {
+    filter:
+      drop-shadow(0 26px 28px rgba(0, 0, 0, 0.36))
+      saturate(1.18)
+      contrast(1.08)
+      brightness(1.08);
+  }
+
+  100% {
+    filter:
+      drop-shadow(0 18px 24px rgba(0, 0, 0, 0.34))
+      saturate(1.06)
+      contrast(1.03);
+  }
+}
+
+@keyframes actorAttackArtCharge {
+  0% {
+    filter:
+      drop-shadow(0 18px 24px rgba(0, 0, 0, 0.34))
+      saturate(1.06)
+      contrast(1.03);
+  }
+
+  36% {
+    filter:
+      drop-shadow(0 22px 30px rgba(0, 0, 0, 0.38))
+      saturate(1.18)
+      contrast(1.1)
+      brightness(1.14);
+  }
+
+  100% {
+    filter:
+      drop-shadow(0 18px 24px rgba(0, 0, 0, 0.34))
+      saturate(1.06)
+      contrast(1.03);
+  }
+}
+
+@keyframes modernSpawn {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.78);
+    filter: blur(8px) brightness(1.35);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.04);
+    filter: blur(0) brightness(1.08);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0) brightness(1);
+  }
+}
+
+@keyframes modernTrain {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  30% {
+    transform: translateY(-15px) scale(1.04);
+  }
+
+  65% {
+    transform: translateY(4px) scale(0.985);
+  }
+}
+
+@keyframes modernFeed {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+
+  35% {
+    transform: translateY(-4px) rotate(-2.5deg) scale(1.03);
+  }
+
+  70% {
+    transform: translateY(-6px) rotate(2.5deg) scale(1.015);
+  }
+}
+
+@keyframes modernEvolve {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+
+  20% {
+    transform: scale(0.96);
+    filter: brightness(1.12);
+  }
+
+  50% {
+    transform: scale(1.08);
+    filter: brightness(1.42);
+  }
+
+  80% {
+    transform: scale(1.01);
+    filter: brightness(1.12);
+  }
+}
+
+@keyframes modernFaint {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+  }
+
+  45% {
+    opacity: 0.82;
+    transform: translateY(18px) scale(0.96);
+    filter: brightness(0.85);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(54px) scale(0.88);
+    filter: brightness(0.65);
+  }
+}
+
+@keyframes captureThrow {
+  0% {
+    opacity: 0;
+    transform: translate(96px, -68px) scale(0.45);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1.08);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes captureShakeLeft {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  35% {
+    transform: rotate(-14deg);
+  }
+
+  65% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes captureShakeRight {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  35% {
+    transform: rotate(12deg);
+  }
+
+  65% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes captureSeal {
+  0% {
+    transform: scale(1);
+    box-shadow:
+      0 12px 16px rgba(0, 0, 0, 0.26),
+      0 0 0 6px rgba(255, 255, 255, 0.06);
+  }
+
+  50% {
+    transform: scale(1.14);
+    box-shadow:
+      0 12px 16px rgba(0, 0, 0, 0.26),
+      0 0 0 10px rgba(216, 255, 114, 0.2);
+  }
+
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 12px 16px rgba(0, 0, 0, 0.26),
+      0 0 0 12px rgba(216, 255, 114, 0.04);
+  }
+}
+
+@keyframes captureButtonGlow {
+  from {
+    opacity: 0.58;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes captureBreakout {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+
+  35% {
+    transform: scale(1.15);
+    filter: brightness(1.35);
+  }
+
+  100% {
+    transform: translateY(-14px) scale(0.82);
+    filter: brightness(1);
+    opacity: 0;
+  }
+}
+
+@keyframes evolveRingOuter {
+  0% {
+    opacity: 0.25;
+    transform: scale(0.82);
+  }
+
+  60% {
+    opacity: 0.9;
+    transform: scale(1.08);
+  }
+
+  100% {
+    opacity: 0.18;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes evolveRingInner {
+  0% {
+    opacity: 0.18;
+    transform: scale(0.72);
+  }
+
+  55% {
+    opacity: 0.88;
+    transform: scale(1.06);
+  }
+
+  100% {
+    opacity: 0.2;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes evolveBeam {
+  from {
+    opacity: 0.28;
+    transform: translateY(18px) scaleY(0.82);
+  }
+
+  to {
+    opacity: 0.9;
+    transform: translateY(-8px) scaleY(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 980px) {
+  .dashboard-grid,
+  .pokemon-card__content,
+  .progress-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .overworld-panel__header {
+    align-items: start;
+  }
+
+  .overworld-map {
+    min-height: 390px;
+  }
+
+  .panel--battle .panel-header {
+    justify-content: start;
+    text-align: left;
+  }
+
+  .starter-grid,
+  .attack-grid,
+  .battle-commands__attacks,
+  .stat-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .battle-scene__stage {
+    min-height: 560px;
+  }
+
+  .battle-hud {
+    width: min(240px, 52%);
+  }
+
+  .capture-ball {
+    right: 86px;
+  }
+}
+
+@media (max-width: 680px) {
+  .app-shell {
+    width: min(100% - 1rem, 100%);
+    padding-top: 1rem;
+  }
+
+  .app-shell--immersive {
+    width: 100%;
+    padding: 0;
+  }
+
+  .game-screen {
+    border-inline: 0;
+  }
+
+  .game-screen__hud {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .game-screen__partner {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .hero-panel,
+  .overworld-panel,
+  .panel {
+    border-radius: 22px;
+    padding: 1rem;
+  }
+
+  .overworld-panel__header {
+    display: grid;
+  }
+
+  .overworld-panel__header p {
+    text-align: left;
+  }
+
+  .overworld-map {
+    min-height: 460px;
+    border-radius: 20px;
+  }
+
+  .game-screen .overworld-map {
+    min-height: 0;
+    border-radius: 22px;
+  }
+
+  .world-pokemon {
+    width: 58px;
+    height: 58px;
+  }
+
+  .world-pokemon span {
+    display: none;
+  }
+
+  .world-trainer {
+    transform: translate(-50%, -88%) scale(0.9);
+  }
+
+  .game-screen .world-trainer {
+    transform: translate(-50%, -90%) scale(0.86);
+  }
+
+  .wild-focus {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: auto;
+    grid-template-columns: 82px 1fr;
+    padding: 0.7rem;
+  }
+
+  .wild-focus img {
+    width: 82px;
+    height: 82px;
+  }
+
+  .wild-focus button {
+    padding: 0.48rem 0.58rem;
+  }
+
+  .overworld-controls {
+    display: grid;
+  }
+
+  .overworld-controls button {
+    min-width: 44px;
+    min-height: 40px;
+    font-size: 0.64rem;
+  }
+
+  .hero-panel__actions {
+    align-items: stretch;
+  }
+
+  .field {
+    width: 100%;
+  }
+
+  .starter-grid,
+  .attack-grid,
+  .battle-commands__attacks,
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .game-battle .battle-commands__attacks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pokemon-card__header,
+  .starter-card__body {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .battle-scene__stage {
+    min-height: 580px;
+  }
+
+  .game-battle .battle-scene__stage {
+    min-height: 0;
+  }
+
+  .battle-scene__enemy {
+    top: 17%;
+    right: 5%;
+  }
+
+  .game-battle .battle-scene__enemy {
+    top: 10%;
+    right: 3%;
+  }
+
+  .battle-scene__ally {
+    bottom: 13%;
+    left: 4%;
+  }
+
+  .game-battle .battle-scene__ally {
+    bottom: 2%;
+    left: 2%;
+  }
+
+  .battle-scene__ground--enemy {
+    right: 6%;
+    width: 190px;
+  }
+
+  .game-battle .battle-scene__ground--enemy {
+    top: 34%;
+    right: 3%;
+    width: 170px;
+  }
+
+  .battle-scene__ground--ally {
+    left: 3%;
+    width: 220px;
+  }
+
+  .game-battle .battle-scene__ground--ally {
+    bottom: 6%;
+    left: 2%;
+    width: 200px;
+  }
+
+  .battle-actor {
+    width: 196px;
+    height: 196px;
+  }
+
+  .battle-actor--enemy {
+    width: 206px;
+    height: 206px;
+  }
+
+  .game-battle .battle-actor {
+    width: clamp(154px, 28vh, 190px);
+    height: clamp(154px, 28vh, 190px);
+  }
+
+  .game-battle .battle-actor--enemy {
+    width: clamp(160px, 29vh, 196px);
+    height: clamp(160px, 29vh, 196px);
+  }
+
+  .capture-ball {
+    top: 194px;
+    right: 48px;
+  }
+
+  .evolution-ring {
+    left: 92px;
+    bottom: 118px;
+  }
+
+  .evolution-ring--inner {
+    left: 122px;
+    bottom: 148px;
+  }
+
+  .evolution-beam--left {
+    left: 132px;
+  }
+
+  .evolution-beam--center {
+    left: 166px;
+  }
+
+  .evolution-beam--right {
+    left: 212px;
+  }
+
+  .battle-hud {
+    width: min(230px, calc(100% - 1.2rem));
+    padding: 0.8rem 0.9rem;
+  }
+
+  .game-battle .battle-hud {
+    width: min(190px, 48%);
+    padding: 0.52rem 0.62rem;
+  }
+
+  .battle-hud--left {
+    left: 10px;
+    top: 12px;
+  }
+
+  .battle-hud--right {
+    right: 10px;
+    bottom: 12px;
+  }
+
+  .battle-commands__utility,
+  .battle-commands--scout {
+    align-items: stretch;
+  }
+}

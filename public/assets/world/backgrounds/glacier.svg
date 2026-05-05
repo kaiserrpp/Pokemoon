@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="920" viewBox="0 0 1360 920">
+  <defs>
+    <linearGradient id="snow" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#6094c0"/>
+      <stop offset=".48" stop-color="#b9e3ec"/>
+      <stop offset="1" stop-color="#e4f6f2"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence baseFrequency=".02 .07" numOctaves="4" seed="49" type="fractalNoise"/>
+      <feColorMatrix type="saturate" values=".25"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 .22"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="1360" height="920" fill="url(#snow)"/>
+  <rect width="1360" height="920" filter="url(#grain)" opacity=".72"/>
+  <g opacity=".82">
+    <path d="M-40 390 L150 88 L330 390 Z" fill="#6b8fa2"/>
+    <path d="M96 390 L348 48 L600 390 Z" fill="#789bae"/>
+    <path d="M760 390 L1030 58 L1320 390 Z" fill="#668a9f"/>
+    <path d="M1010 390 L1206 138 L1430 390 Z" fill="#88abba"/>
+  </g>
+  <g fill="#eefbff" opacity=".86">
+    <path d="M150 88 L196 210 L112 210 Z"/>
+    <path d="M348 48 L414 210 L288 210 Z"/>
+    <path d="M1030 58 L1110 220 L956 220 Z"/>
+  </g>
+  <path d="M-80 774 C 150 668 300 690 502 612 C 676 546 846 580 1018 520 C 1178 464 1290 480 1440 430 L 1440 590 C 1240 652 1080 642 902 700 C 700 766 548 730 372 810 C 212 884 48 878 -80 912 Z" fill="#f5fff9" opacity=".64"/>
+  <path d="M-50 792 C 170 700 320 710 504 644 C 684 580 844 610 1014 556 C 1176 504 1288 510 1420 466" fill="none" stroke="#9cddea" stroke-width="22" stroke-linecap="round" opacity=".42"/>
+  <g fill="none" stroke="#5eabc1" stroke-linecap="round" opacity=".4">
+    <path d="M208 640 l86 42 l64 -30 l90 52" stroke-width="5"/>
+    <path d="M760 720 l94 -48 l80 36 l128 -58" stroke-width="6"/>
+    <path d="M520 512 l74 20 l52 -28" stroke-width="4"/>
+  </g>
+  <g fill="#d8faff" opacity=".58">
+    <ellipse cx="250" cy="520" rx="132" ry="42"/>
+    <ellipse cx="680" cy="670" rx="168" ry="52"/>
+    <ellipse cx="1090" cy="590" rx="150" ry="46"/>
+  </g>
+</svg>

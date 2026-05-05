@@ -1,0 +1,10 @@
+node_modules
+dist
+.vite
+.env
+.env.*
+*.local
+*.tsbuildinfo
+public/assets/world/props/source/
+Thumbs.db
+.DS_Store
