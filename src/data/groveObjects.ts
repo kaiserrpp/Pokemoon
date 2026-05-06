@@ -84,7 +84,7 @@ function log(
   height = 3.8,
 ): WorldMapObject {
   return {
-    collisionZone: rectZone(`${id}-base`, x - width * 0.48, y - height * 0.72, width * 0.96, height * 0.58),
+    collisionZone: rectZone(`${id}-base`, x - width * 0.18, y - height * 0.62, width * 0.36, height * 0.24),
     height,
     id,
     kind: "fallen-log",
